@@ -5,10 +5,12 @@ import { UserPlus, Loader2, X, Shield, GraduationCap, Crown } from 'lucide-react
 import { useState } from 'react'
 import { toast } from 'sonner'
 import SubjectSelector from './SubjectSelector'
+import CredentialsModal from '@/components/dashboard/CredentialsModal'
 
 export default function AddStaffModal({ onClose, subjects, currentUserRole }: { onClose: () => void, subjects: any[], currentUserRole: string }) {
   const [isSaving, setIsSaving] = useState(false)
   const [role, setRole] = useState('teacher')
+  const [logins, setLogins] = useState<{ name: string; email: string; password: string }[] | null>(null)
 
   const handleSubmit = async (formData: FormData) => {
     setIsSaving(true)
@@ -16,14 +18,17 @@ export default function AddStaffModal({ onClose, subjects, currentUserRole }: { 
     setIsSaving(false)
     if (res?.success) {
       toast.success(res.message)
-      onClose()
+      setLogins(res.logins ?? null)
+      if (!res.logins) onClose()
     } else {
       toast.error(res?.error)
     }
   }
 
   // Only 'admin' role (Super Admin) can create Principals or Admins
-  const isSuperAdmin = currentUserRole === 'admin'
+  const isSuperAdmin = currentUserRole === 'admin' || currentUserRole === 'proprietor'
+
+  if (logins) return <CredentialsModal logins={logins} onClose={onClose} />
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
@@ -63,7 +68,7 @@ export default function AddStaffModal({ onClose, subjects, currentUserRole }: { 
             
             <div>
               <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">Role</label>
-              <div className={`grid gap-4 ${isSuperAdmin ? 'grid-cols-3' : 'grid-cols-1'}`}>
+              <div className={`grid gap-4 ${isSuperAdmin ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1'}`}>
                 
                 {/* Teacher Option (Always Visible) */}
                 <label className="cursor-pointer">
@@ -82,6 +87,14 @@ export default function AddStaffModal({ onClose, subjects, currentUserRole }: { 
                       <div className="p-2 border rounded-lg text-center peer-checked:border-orange-500 peer-checked:bg-orange-50 hover:bg-slate-50 transition-all flex flex-col items-center h-full justify-center">
                         <Crown className="w-5 h-5 mb-1 text-slate-400 peer-checked:text-orange-600" />
                         <span className="text-xs font-medium text-slate-600 peer-checked:text-orange-700">Principal</span>
+                      </div>
+                    </label>
+
+                    <label className="cursor-pointer">
+                      <input type="radio" name="role" value="bursar" checked={role === 'bursar'} onChange={() => setRole('bursar')} className="peer sr-only" />
+                      <div className="p-2 border rounded-lg text-center peer-checked:border-green-600 peer-checked:bg-green-50 hover:bg-slate-50 transition-all flex flex-col items-center h-full justify-center">
+                        <Crown className="w-5 h-5 mb-1 text-slate-400 peer-checked:text-green-700" />
+                        <span className="text-xs font-medium text-slate-600 peer-checked:text-green-700">Bursar</span>
                       </div>
                     </label>
 
@@ -105,7 +118,7 @@ export default function AddStaffModal({ onClose, subjects, currentUserRole }: { 
             )}
 
             <div className="pt-4 border-t border-slate-100 mt-4">
-              <p className="text-xs text-slate-400 text-center mb-4">Default password will be <strong>password123</strong></p>
+              <p className="text-xs text-slate-400 text-center mb-4">A one-time password is generated for you to hand over</p>
               <button disabled={isSaving} className="w-full py-2.5 bg-slate-900 text-white rounded-lg font-bold hover:bg-slate-800 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors shadow-lg">
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Create Account'}
               </button>

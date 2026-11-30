@@ -6,12 +6,14 @@ import Link from 'next/link'
 import { createClient } from '@/utils/supabase/client'
 import { useEffect, useState, useRef } from 'react'
 import { toast } from 'sonner'
+import CredentialsModal from '@/components/dashboard/CredentialsModal'
 
 export default function AddStudentPage() {
   const [classes, setClasses] = useState<any[]>([])
   const [isSenior, setIsSenior] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
+  const [logins, setLogins] = useState<{ name: string; email: string; password: string }[] | null>(null)
 
   useEffect(() => {
     const supabase = createClient()
@@ -42,6 +44,7 @@ export default function AddStudentPage() {
       toast.success(result.message)
       formRef.current?.reset() // Just reset, don't redirect
       setIsSenior(false)
+      if (result.logins) setLogins(result.logins)
     } else {
       toast.error(result?.error || 'Failed')
     }
@@ -49,6 +52,8 @@ export default function AddStudentPage() {
 
   return (
     <div className="max-w-3xl mx-auto pb-20">
+      {logins && <CredentialsModal logins={logins} onClose={() => setLogins(null)} />}
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-4">
           <Link href="/students" className="p-2 hover:bg-slate-100 rounded-full text-slate-500">

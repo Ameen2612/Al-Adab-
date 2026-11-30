@@ -1,5 +1,7 @@
+import { getSession } from '@/utils/supabase/auth'
 import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
+import { roleLabels } from '@/utils/roles'
 import StudentDashboard from '@/components/dashboard/StudentDashboard'
 import TeacherDashboard from '@/components/dashboard/TeacherDashboard'
 import NoticeBoard from '@/components/dashboard/NoticeBoard'
@@ -19,7 +21,7 @@ async function AdminDashboard({ profile, supabase }: { profile: any, supabase: a
   let errorMsg = null
 
   // Check if user is Super Admin
-  const isSuperAdmin = profile.role === 'admin'
+  const isSuperAdmin = profile.role === 'admin' || profile.role === 'proprietor'
 
   try {
     const [studentsRes, teachersRes, paymentsRes] = await Promise.all([
@@ -47,7 +49,7 @@ async function AdminDashboard({ profile, supabase }: { profile: any, supabase: a
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
-            {profile.role === 'admin' ? 'Admin Dashboard' : 'Principal Dashboard'}
+            {(roleLabels as Record<string, string>)[profile.role] ?? 'Dashboard'}
           </h1>
           <p className="text-gray-500">Overview for <span className="font-semibold text-blue-600 capitalize">{profile?.first_name}</span></p>
         </div>
@@ -115,49 +117,45 @@ async function AdminDashboard({ profile, supabase }: { profile: any, supabase: a
 
 // --- MAIN CONTROLLER ---
 export default async function Dashboard() {
+  const session = await getSession()
+  if (!session) redirect('/login')
+
+  const { profile, role, userId } = session
   const supabase = await createClient()
 
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) {
-    redirect('/login')
-  }
-  
   try {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', user.id)
-      .single()
-    
-    if (!profile) return <div className="p-12 text-center text-slate-500">Profile not found. Contact support.</div>
-
     // 1. TEACHER VIEW
-    if (profile.role === 'teacher') {
-      return <TeacherDashboard userId={user.id} profile={profile} />
+    if (role === 'teacher') {
+      return <TeacherDashboard userId={userId} profile={profile} />
     }
 
     // 2. STUDENT VIEW
-    if (profile.role === 'student') {
-      const { data: studentRecord } = await supabase.from('students').select('id').eq('profile_id', user.id).single()
+    if (role === 'student') {
+      const { data: studentRecord } = await supabase.from('students').select('id').eq('profile_id', userId).single()
       if (studentRecord) return <StudentDashboard studentId={studentRecord.id} />
       return <div className="p-8 text-red-500">Error: Student record not found for this user.</div>
     }
 
-    // 3. ADMIN & PRINCIPAL VIEW
-    if (profile.role === 'admin' || profile.role === 'principal') {
+    // 3. BURSAR goes straight to finance
+    if (role === 'bursar') redirect('/finance')
+
+    // 4. ADMIN, PROPRIETOR & PRINCIPAL VIEW
+    if (role === 'admin' || role === 'proprietor' || role === 'principal') {
       return <AdminDashboard profile={profile} supabase={supabase} />
     }
 
-    // 4. UNKNOWN ROLE
+    // 5. OTHER ROLES (parent portal comes later)
     return (
       <div className="min-h-[50vh] flex flex-col items-center justify-center text-slate-500">
         <ShieldAlert className="w-12 h-12 mb-4 text-red-500" />
-        <h3 className="text-xl font-bold text-slate-900">Access Denied</h3>
-        <p>Your account does not have a valid role assigned.</p>
+        <h3 className="text-xl font-bold text-slate-900">Nothing here yet</h3>
+        <p>Your account does not have a dashboard available.</p>
       </div>
     )
 
   } catch (error) {
+    // redirect() throws a control-flow error; let it through
+    if ((error as any)?.digest?.startsWith?.('NEXT_REDIRECT')) throw error
     console.error("Dashboard Logic Error:", error)
     return <div className="p-8 text-center text-red-500">System Error. Please try refreshing.</div>
   }

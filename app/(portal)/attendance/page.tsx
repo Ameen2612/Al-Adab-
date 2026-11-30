@@ -1,4 +1,5 @@
 import { createClient } from '@/utils/supabase/server'
+import { getSession } from '@/utils/supabase/auth'
 import { CalendarCheck, Search } from 'lucide-react'
 import AttendanceSheet from './AttendanceSheet'
 
@@ -8,8 +9,28 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
   
   const date = params.date || new Date().toISOString().split('T')[0]
 
-  // 1. Fetch Classes for Dropdown
-  const { data: classes } = await supabase.from('classes').select('id, name').order('name')
+  const session = await getSession()
+
+  // 1. Fetch Classes for Dropdown (teachers only get their own classes)
+  let classes: any[] | null = null
+  if (session?.role === 'teacher') {
+    const [{ data: links }, { data: owned }] = await Promise.all([
+      supabase.from('class_teachers').select('class_id').eq('teacher_id', session.userId),
+      supabase.from('classes').select('id').eq('class_teacher_id', session.userId),
+    ])
+    const ids = Array.from(new Set([...(links || []).map((l: any) => l.class_id), ...(owned || []).map((o: any) => o.id)]))
+    const res = ids.length
+      ? await supabase.from('classes').select('id, name').in('id', ids).order('name')
+      : { data: [] as any[] }
+    classes = res.data
+  } else {
+    const res = await supabase.from('classes').select('id, name').order('name')
+    classes = res.data
+  }
+  // Ignore a class in the URL that isn't in the allowed list
+  if (params.classId && !(classes || []).some((c: any) => c.id === params.classId)) {
+    params.classId = undefined
+  }
 
   // 2. Fetch Students & Existing Attendance
   // 👇 FIX: Explicitly tell TypeScript this is an array of objects (any[])

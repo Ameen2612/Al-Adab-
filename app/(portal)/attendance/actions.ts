@@ -1,26 +1,55 @@
 'use server'
 
-import { createClient } from '@/utils/supabase/server'
+import { authorize } from '@/utils/supabase/auth'
 import { revalidatePath } from 'next/cache'
 
+const STATUSES = ['present', 'absent', 'late', 'excused']
+
 export async function saveAttendance(formData: FormData) {
-  const supabase = await createClient()
+  // Administrators can mark any class. A teacher can only mark a class they
+  // are class teacher of (the database enforces the same rule).
+  const auth = await authorize(['admin', 'proprietor', 'teacher'])
+  if (!auth.ok) return { error: auth.error }
+  const { supabase, session } = auth
 
   const classId = formData.get('classId') as string
   const date = formData.get('date') as string
-  const term = '1st Term' // Ideally fetch from current session logic
-  
-  // Get Current Session
-  const { data: session } = await supabase
+
+  if (!classId) return { error: 'Choose a class first.' }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return { error: 'Choose a valid date.' }
+
+  if (session.role === 'teacher') {
+    const { data: link } = await supabase
+      .from('class_teachers')
+      .select('class_id')
+      .eq('class_id', classId)
+      .eq('teacher_id', session.userId)
+      .maybeSingle()
+    const { data: own } = await supabase
+      .from('classes')
+      .select('id')
+      .eq('id', classId)
+      .eq('class_teacher_id', session.userId)
+      .maybeSingle()
+    if (!link && !own) return { error: 'You can only mark attendance for your own class.' }
+  }
+
+  // Get Current Session (and its term)
+  const { data: current } = await supabase
     .from('academic_sessions')
-    .select('id')
+    .select('id, current_term')
     .eq('is_current', true)
     .single()
 
-  if (!session) return { error: 'No active session found.' }
+  if (!current) return { error: 'No active session found.' }
+  const term = current.current_term || '1st Term'
 
-  // Get current user (Teacher)
-  const { data: { user } } = await supabase.auth.getUser()
+  // Only students who really are in this class can be marked
+  const { data: classStudents } = await supabase
+    .from('students')
+    .select('id')
+    .eq('current_class_id', classId)
+  const allowedIds = new Set((classStudents || []).map((s: any) => s.id))
 
   // Parse Form Data
   const updates: any[] = []
@@ -31,14 +60,16 @@ export async function saveAttendance(formData: FormData) {
       const studentId = key.split('_')[1]
       const status = rawData[key] as string
 
+      if (!allowedIds.has(studentId) || !STATUSES.includes(status)) return
+
       updates.push({
         student_id: studentId,
         class_id: classId,
-        session_id: session.id,
+        session_id: current.id,
         term: term,
         date: date,
         status: status,
-        recorded_by: user?.id
+        recorded_by: session.userId
       })
     }
   })

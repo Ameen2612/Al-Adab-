@@ -4,6 +4,7 @@ import { generateStudentLogin } from '../../actions'
 import { Loader2, RefreshCcw, X } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import CredentialsModal from '@/components/dashboard/CredentialsModal'
 
 export default function ResetLoginModal({ 
   studentId, 
@@ -19,6 +20,7 @@ export default function ResetLoginModal({
   onSuccess: (email: string) => void
 }) {
   const [isProcessing, setIsProcessing] = useState(false)
+  const [logins, setLogins] = useState<{ name: string; email: string; password: string }[] | null>(null)
 
   const handleReset = async () => {
     setIsProcessing(true)
@@ -27,11 +29,14 @@ export default function ResetLoginModal({
 
     if (res?.success) {
       toast.success(res.message)
-      onClose()
+      if (res.logins) setLogins(res.logins)
+      else onClose()
     } else {
       toast.error(res?.error)
     }
   }
+
+  if (logins) return <CredentialsModal logins={logins} onClose={onClose} />
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
@@ -51,10 +56,10 @@ export default function ResetLoginModal({
             <RefreshCcw className="w-8 h-8" />
           </div>
           
-          <h3 className="text-lg font-bold text-slate-900 mb-2">Reset to Default?</h3>
+          <h3 className="text-lg font-bold text-slate-900 mb-2">Issue a new password?</h3>
           
           <p className="text-slate-500 text-sm mb-6 leading-relaxed">
-            This will reset the student's password to <strong>password123</strong>. Their login email will remain unchanged.
+            A new random password will be generated and shown once. The student must change it when they next sign in.
           </p>
 
           <div className="flex gap-3">

@@ -1,18 +1,13 @@
 'use client'
 
+import { roleLabels } from '@/utils/roles'
+
 import { Menu, ChevronDown } from 'lucide-react' // Removed Bell from here
 import { createClient } from '@/utils/supabase/client'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import NotificationBell from './NotificationBell' // 👈 Import new component
 
-// Map database roles to Display Titles
-const roleLabels: Record<string, string> = {
-  admin: 'Diretor',
-  teacher: 'Academic Staff',
-  student: 'Student',
-  parent: 'Parent'
-}
 
 export default function Header({ onMenuClick, userProfile }: { onMenuClick: () => void, userProfile: any }) {
   const router = useRouter()
@@ -27,7 +22,7 @@ export default function Header({ onMenuClick, userProfile }: { onMenuClick: () =
     ? `${userProfile?.first_name} ${userProfile?.last_name || ''}`
     : 'User'
 
-  const displayRole = roleLabels[userProfile?.role] || userProfile?.role || 'Guest'
+  const displayRole = (roleLabels as Record<string, string>)[userProfile?.role] || userProfile?.role || 'Guest'
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
@@ -66,7 +61,7 @@ export default function Header({ onMenuClick, userProfile }: { onMenuClick: () =
           {/* User Profile */}
           <div className="flex items-center gap-3 pl-1 cursor-pointer group">
             <div className={`w-9 h-9 rounded-full border flex items-center justify-center font-bold text-white shadow-sm ${
-               userProfile?.role === 'admin' ? 'bg-purple-600 border-purple-200' : 'bg-blue-600 border-blue-200'
+               (userProfile?.role === 'admin' || userProfile?.role === 'proprietor') ? 'bg-purple-600 border-purple-200' : 'bg-blue-600 border-blue-200'
             }`}>
               {userProfile?.first_name?.[0] || 'U'}
             </div>
