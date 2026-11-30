@@ -1,20 +1,26 @@
 'use server'
 
-import { createClient } from '@/utils/supabase/server'
+import { authorize } from '@/utils/supabase/auth'
+import { ADMINS } from '@/utils/roles'
+import { checkImage } from '@/utils/uploads'
 import { revalidatePath } from 'next/cache'
 
 // 🖼️ GALLERY ACTIONS
 export async function uploadImage(formData: FormData) {
-  const supabase = await createClient()
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return { error: auth.error }
+  const { supabase } = auth
 
   const file = formData.get('file') as File
   const caption = formData.get('caption') as string
   const category = formData.get('category') as string
 
-  if (!file) return { error: 'No file uploaded' }
+  if (!file || file.size === 0) return { error: 'No file uploaded' }
+  const imageError = checkImage(file)
+  if (imageError) return { error: imageError }
 
   // 1. Upload to Supabase Storage
-  const filename = `gallery/${Date.now()}-${file.name.replace(/\s/g, '_')}`
+  const filename = `gallery/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`
   const { data, error: uploadError } = await supabase
     .storage
     .from('documents') // Reusing the documents bucket
@@ -38,22 +44,25 @@ export async function uploadImage(formData: FormData) {
 }
 
 export async function deleteImage(id: string) {
-  const supabase = await createClient()
-  await supabase.from('gallery').delete().eq('id', id)
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return { error: auth.error }
+
+  await auth.supabase.from('gallery').delete().eq('id', id)
   revalidatePath('/website-admin')
   revalidatePath('/gallery')
 }
 
 // 📅 EVENT ACTIONS
 export async function createEvent(formData: FormData) {
-  const supabase = await createClient()
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return { error: auth.error }
 
   const title = formData.get('title') as string
   const date = formData.get('date') as string
   const location = formData.get('location') as string
   const description = formData.get('description') as string
 
-  const { error } = await supabase
+  const { error } = await auth.supabase
     .from('events')
     .insert({ title, date, location, description })
 
@@ -65,7 +74,9 @@ export async function createEvent(formData: FormData) {
 }
 
 export async function deleteEvent(id: string) {
-  const supabase = await createClient()
-  await supabase.from('events').delete().eq('id', id)
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return { error: auth.error }
+
+  await auth.supabase.from('events').delete().eq('id', id)
   revalidatePath('/website-admin')
 }

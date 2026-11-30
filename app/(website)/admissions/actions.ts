@@ -1,61 +1,74 @@
 'use server'
 
-import { createClient } from '@/utils/supabase/server'
+import { createAdminClient } from '@/utils/supabase/admin'
+import { checkImage } from '@/utils/uploads'
 import { redirect } from 'next/navigation'
 
+const clean = (v: FormDataEntryValue | null, max = 200) => String(v ?? '').trim().slice(0, max)
+
+// Public form: anyone can apply, but nobody can read applications back.
+// Passport photos go to a private bucket and only the file path is stored.
 export async function submitApplication(formData: FormData) {
-  const supabase = await createClient()
+  const firstName = clean(formData.get('firstName'), 80)
+  const lastName = clean(formData.get('lastName'), 80)
+  const email = clean(formData.get('email'), 120).toLowerCase()
+  const phone = clean(formData.get('phone'), 30)
+  const gender = clean(formData.get('gender'), 10)
+  const dob = clean(formData.get('dob'), 10)
+  const classId = clean(formData.get('classId'), 64)
+  const address = clean(formData.get('address'), 300)
 
-  // 1. Extract Text Data
-  const firstName = formData.get('firstName') as string
-  const lastName = formData.get('lastName') as string
-  const email = formData.get('email') as string
-  const phone = formData.get('phone') as string
-  const gender = formData.get('gender') as string
-  const dob = formData.get('dob') as string
-  const classId = formData.get('classId') as string
-  const address = formData.get('address') as string
+  if (!firstName || !lastName) return { error: 'Please enter the applicant\'s full name.' }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Please enter a valid email address.' }
+  if (!['Male', 'Female'].includes(gender)) return { error: 'Please choose a gender.' }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) return { error: 'Please enter a valid date of birth.' }
+  if (!classId) return { error: 'Please choose a class.' }
 
-  // 2. Extract File (Passport)
-  const passportFile = formData.get('passport') as File
-  let passportUrl = ''
+  const supabaseAdmin = createAdminClient()
+
+  // The class must exist (stops junk ids)
+  const { data: cls } = await supabaseAdmin.from('classes').select('id').eq('id', classId).maybeSingle()
+  if (!cls) return { error: 'Please choose a valid class.' }
+
+  // Passport photo -> private bucket
+  const passportFile = formData.get('passport') as File | null
+  let passportPath: string | null = null
 
   if (passportFile && passportFile.size > 0) {
-    // Generate unique filename: timestamp-filename
-    const filename = `${Date.now()}-${passportFile.name.replace(/\s/g, '_')}`
-    
-    // Upload to Supabase Storage
-    const { data, error: uploadError } = await supabase
+    const imageError = checkImage(passportFile)
+    if (imageError) return { error: imageError }
+
+    const ext = (passportFile.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')
+    const path = `applicants/${crypto.randomUUID()}.${ext}`
+
+    const { error: uploadError } = await supabaseAdmin
       .storage
-      .from('documents')
-      .upload(`applicants/${filename}`, passportFile)
+      .from('applicant-passports')
+      .upload(path, passportFile, { contentType: passportFile.type })
 
-    if (uploadError) return { error: 'Image upload failed: ' + uploadError.message }
-
-    // Get Public URL
-    const { data: { publicUrl } } = supabase.storage.from('documents').getPublicUrl(data.path)
-    passportUrl = publicUrl
+    if (uploadError) return { error: 'Image upload failed. Please try again.' }
+    passportPath = path
   }
 
-  // 3. Create a new table 'admissions' (We need to run SQL for this first!)
-  // Since we haven't created the 'admissions' table yet, let's assume we create it next.
-  
-  const { error: dbError } = await supabase
+  const { error: dbError } = await supabaseAdmin
     .from('admissions')
     .insert({
       first_name: firstName,
       last_name: lastName,
-      email: email,
-      phone: phone,
-      gender: gender,
-      dob: dob,
+      email,
+      phone,
+      gender,
+      dob,
       class_id: classId,
-      address: address,
-      passport_url: passportUrl,
-      status: 'pending' // Default status
+      address,
+      passport_url: passportPath, // a storage path; the admissions page signs it when viewed
+      status: 'pending'
     })
 
-  if (dbError) return { error: dbError.message }
+  if (dbError) {
+    if (passportPath) await supabaseAdmin.storage.from('applicant-passports').remove([passportPath])
+    return { error: 'We could not submit your application. Please try again.' }
+  }
 
   redirect('/admissions/success')
 }

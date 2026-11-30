@@ -1,4 +1,5 @@
 import { createClient } from '@/utils/supabase/server'
+import { getSession } from '@/utils/supabase/auth'
 import { BookOpen } from 'lucide-react'
 import ResultSheet from './ResultSheet'
 import ResultFilters from './ResultFilters'
@@ -10,8 +11,14 @@ export default async function ResultUploadPage({ searchParams }: { searchParams:
   // 1. Fetch Classes
   const { data: classes } = await supabase.from('classes').select('id, name, section').order('name')
   
-  // 2. Fetch Subjects
-  const { data: subjects } = await supabase.from('subjects').select('id, name, code, category').order('name')
+  // 2. Fetch Subjects (teachers only get subjects assigned to them)
+  const session0 = await getSession()
+  let subjectQuery = supabase.from('subjects').select('id, name, code, category').order('name')
+  if (session0?.role === 'teacher') subjectQuery = subjectQuery.eq('teacher_id', session0.userId)
+  const { data: subjects } = await subjectQuery
+  if (params.subjectId && !(subjects || []).some((s: any) => s.id === params.subjectId)) {
+    params.subjectId = undefined
+  }
 
   // 3. Fetch System Term
   const { data: session } = await supabase.from('academic_sessions').select('current_term').eq('is_current', true).single()

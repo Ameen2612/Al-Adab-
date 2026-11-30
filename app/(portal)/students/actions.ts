@@ -1,6 +1,9 @@
 'use server'
 
 import { createAdminClient } from '@/utils/supabase/admin'
+import { authorize } from '@/utils/supabase/auth'
+import { ADMINS } from '@/utils/roles'
+import { generatePassword, type IssuedLogin } from '@/utils/passwords'
 import { revalidatePath } from 'next/cache'
 
 // Helper to generate base email: surname-firstname
@@ -8,9 +11,9 @@ function getBaseEmail(firstName: string, lastName: string) {
   // Extract surname from "Other Names" (first word)
   const surname = lastName.trim().split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '')
   const first = firstName.trim().toLowerCase().replace(/[^a-z0-9]/g, '')
-  
+
   if (!surname || !first) return `student-${Date.now()}`
-  
+
   // Format: s-firstname
   const initial = surname.charAt(0)
   return `${initial}-${first}`
@@ -27,22 +30,46 @@ type BulkStudentData = {
   department?: string
 }
 
+// Temporary logins: the account must choose its own password on first sign-in.
+const TEMP_LOGIN_FLAG = { must_change_password: true }
+
+// Makes sure studentId and profileId really are the same student account.
+// Without this, a caller could pass an admin's profile id to the reset or
+// delete actions below.
+async function isStudentPair(
+  supabaseAdmin: ReturnType<typeof createAdminClient>,
+  studentId: string,
+  profileId: string
+) {
+  const { data: student } = await supabaseAdmin
+    .from('students')
+    .select('id, profiles:student_profile_link(role)')
+    .eq('id', studentId)
+    .eq('profile_id', profileId)
+    .single()
+  const profile: any = student?.profiles
+  return !!student && profile?.role === 'student'
+}
+
 // 1. BULK CREATE
 export async function bulkCreateStudents(classId: string, students: BulkStudentData[]) {
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return { error: auth.error }
+
   const supabaseAdmin = createAdminClient()
-  const password = 'password123'
-  
+
   // Fetch Class Info to enforce Department rule
   const { data: classInfo } = await supabaseAdmin
     .from('classes')
     .select('name, section')
     .eq('id', classId)
     .single()
-    
+
   const isSenior = classInfo?.name.includes('SSS') || classInfo?.section?.includes('Senior')
 
   let successCount = 0
   let errors: string[] = []
+  const logins: IssuedLogin[] = []
 
   for (const student of students) {
     if (!student.surname || !student.firstName) {
@@ -56,29 +83,31 @@ export async function bulkCreateStudents(classId: string, students: BulkStudentD
     }
 
     const fullLastName = `${student.surname} ${student.otherNames || ''}`.trim()
-    
+
     // Generate Credentials
     const baseUsername = getBaseEmail(student.firstName, student.surname)
     const domain = 'aladab.ng'
     const admissionNumber = `ALCCO/${new Date().getFullYear()}/${Math.floor(1000 + Math.random() * 9000)}`
-    
+    const password = generatePassword()
+
     let loginEmail = `${baseUsername}@${domain}`
     let authData, authError
-    
+
     // Auth Creation Loop
     for (let i = 0; i < 10; i++) {
       if (i > 0) loginEmail = `${baseUsername}${i}@${domain}`
-      
+
       const result = await supabaseAdmin.auth.admin.createUser({
         email: loginEmail,
         password,
         email_confirm: true,
-        user_metadata: { first_name: student.firstName, last_name: fullLastName }
+        user_metadata: { first_name: student.firstName, last_name: fullLastName },
+        app_metadata: TEMP_LOGIN_FLAG
       })
 
       if (result.error) {
         if (result.error.message.toLowerCase().includes('registered') || result.error.status === 422) {
-          continue 
+          continue
         }
         authError = result.error
         break
@@ -118,28 +147,36 @@ export async function bulkCreateStudents(classId: string, students: BulkStudentD
       errors.push(`DB Error for ${student.surname}: ${studentError.message}`)
     } else {
       successCount++
+      logins.push({
+        name: `${student.surname} ${student.firstName}`.trim(),
+        email: loginEmail,
+        password
+      })
     }
   }
 
   revalidatePath('/students')
-  return { 
-    success: true, 
+  return {
+    success: true,
     message: `Successfully added ${successCount} students.`,
-    errors: errors.length > 0 ? errors : undefined 
+    logins,
+    errors: errors.length > 0 ? errors : undefined
   }
 }
 
 // 2. SINGLE CREATE
 export async function createStudent(formData: FormData) {
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return { error: auth.error }
+
   const supabaseAdmin = createAdminClient()
 
   const firstName = formData.get('firstName') as string
   const lastName = formData.get('lastName') as string // "Other Names"
   // Note: surname is derived from lastName (Other Names) for email gen
-  const surname = lastName.trim().split(' ')[0] 
-  
-  const contactEmail = formData.get('email') as string // Parent's email
-  const password = 'password123'
+  const surname = lastName.trim().split(' ')[0]
+
+  const password = generatePassword()
   const admissionNumber = formData.get('admissionNumber') as string
   const gender = formData.get('gender') as string
   const classId = formData.get('classId') as string
@@ -149,7 +186,7 @@ export async function createStudent(formData: FormData) {
 
   const baseUsername = getBaseEmail(firstName, surname)
   const domain = 'aladab.ng'
-  
+
   let authData = null
   let authError = null
   let finalEmail = `${baseUsername}@${domain}`
@@ -161,12 +198,13 @@ export async function createStudent(formData: FormData) {
       email: finalEmail,
       password,
       email_confirm: true,
-      user_metadata: { first_name: firstName, last_name: lastName }
+      user_metadata: { first_name: firstName, last_name: lastName },
+      app_metadata: TEMP_LOGIN_FLAG
     })
 
     if (result.error) {
       if (result.error.message.toLowerCase().includes('registered') || result.error.status === 422) {
-        continue 
+        continue
       }
       authError = result.error
       break
@@ -208,12 +246,23 @@ export async function createStudent(formData: FormData) {
   }
 
   revalidatePath('/students')
-  return { success: true, message: 'Student created successfully!' }
+  return {
+    success: true,
+    message: 'Student created successfully!',
+    logins: [{ name: `${lastName} ${firstName}`.trim(), email: finalEmail, password }] as IssuedLogin[]
+  }
 }
 
 // 3. UPDATE STUDENT
 export async function updateStudent(studentId: string, profileId: string, formData: FormData) {
+    const auth = await authorize(ADMINS)
+    if (!auth.ok) return { error: auth.error }
+
     const supabaseAdmin = createAdminClient()
+    if (!(await isStudentPair(supabaseAdmin, studentId, profileId))) {
+      return { error: 'Student not found.' }
+    }
+
     const firstName = formData.get('firstName') as string
     const lastName = formData.get('lastName') as string
     const admissionNumber = formData.get('admissionNumber') as string
@@ -242,7 +291,14 @@ export async function updateStudent(studentId: string, profileId: string, formDa
 
 // 4. DELETE STUDENT
 export async function deleteStudent(studentId: string, profileId: string) {
+    const auth = await authorize(ADMINS)
+    if (!auth.ok) return { error: auth.error }
+
     const supabaseAdmin = createAdminClient()
+    if (!(await isStudentPair(supabaseAdmin, studentId, profileId))) {
+      return { error: 'Student not found.' }
+    }
+
     const { error } = await supabaseAdmin.auth.admin.deleteUser(profileId)
     if (error) return { error: error.message }
     revalidatePath('/students')
@@ -251,7 +307,13 @@ export async function deleteStudent(studentId: string, profileId: string) {
 
 // 5. GENERATE/RESET LOGIN
 export async function generateStudentLogin(studentId: string, profileId: string, admissionNumber: string) {
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return { error: auth.error }
+
   const supabaseAdmin = createAdminClient()
+  if (!(await isStudentPair(supabaseAdmin, studentId, profileId))) {
+    return { error: 'Student not found.' }
+  }
 
   // 1. Get Profile to generate name-based email if needed
   const { data: profile } = await supabaseAdmin.from('profiles').select('first_name, last_name').eq('id', profileId).single()
@@ -262,9 +324,9 @@ export async function generateStudentLogin(studentId: string, profileId: string,
   if (authError || !user) return { error: 'Auth user not found.' }
 
   const currentEmail = user.email || ''
-  const defaultPassword = 'password123'
+  const newPassword = generatePassword()
   const domain = 'aladab.ng'
-  
+
   // 3. Check if we need to migrate email or just reset password
   const needsEmailUpdate = !currentEmail.endsWith(`@${domain}`)
   let finalEmail = currentEmail
@@ -275,24 +337,25 @@ export async function generateStudentLogin(studentId: string, profileId: string,
      const surname = profile.last_name.trim().split(' ')[0]
      const baseUsername = getBaseEmail(profile.first_name, surname)
      finalEmail = `${baseUsername}@${domain}`
-     
+
      let updateError = null
      for (let i = 0; i < 10; i++) {
         if (i > 0) finalEmail = `${baseUsername}${i}@${domain}`
-        
+
         const { error } = await supabaseAdmin.auth.admin.updateUserById(profileId, {
            email: finalEmail,
-           password: defaultPassword,
-           email_confirm: true
+           password: newPassword,
+           email_confirm: true,
+           app_metadata: TEMP_LOGIN_FLAG
         })
-        
+
         if (error) {
            if (error.message.toLowerCase().includes('registered') || error.status === 422) continue
            updateError = error
            break
         }
         updateError = null
-        break 
+        break
      }
      if (updateError) return { error: 'Failed to update login: ' + updateError.message }
 
@@ -301,25 +364,38 @@ export async function generateStudentLogin(studentId: string, profileId: string,
 
   } else {
      const { error: resetError } = await supabaseAdmin.auth.admin.updateUserById(profileId, {
-        password: defaultPassword,
-        email_confirm: true 
+        password: newPassword,
+        email_confirm: true,
+        app_metadata: TEMP_LOGIN_FLAG
      })
      if (resetError) return { error: 'Password reset failed: ' + resetError.message }
   }
 
   revalidatePath(`/students/${studentId}/edit`)
-  revalidatePath('/students') 
-  
+  revalidatePath('/students')
+
+  const logins: IssuedLogin[] = [{
+    name: `${profile.last_name} ${profile.first_name}`.trim(),
+    email: finalEmail,
+    password: newPassword
+  }]
+
   if (needsEmailUpdate) {
-    return { success: true, message: `Migrated! New Login: ${finalEmail}` }
+    return { success: true, message: `Migrated! New Login: ${finalEmail}`, logins }
   } else {
-    return { success: true, message: `Password reset to '${defaultPassword}'. Email remains ${finalEmail}` }
+    return { success: true, message: `New temporary password issued. Email remains ${finalEmail}`, logins }
   }
 }
 
 // 6. GET LOGIN EMAIL
 export async function getStudentLoginEmail(profileId: string) {
+  const auth = await authorize(ADMINS)
+  if (!auth.ok) return null
+
   const supabaseAdmin = createAdminClient()
+  const { data: target } = await supabaseAdmin.from('profiles').select('role').eq('id', profileId).single()
+  if (target?.role !== 'student') return null
+
   const { data: { user }, error } = await supabaseAdmin.auth.admin.getUserById(profileId)
   if (error || !user) return null
   return user.email

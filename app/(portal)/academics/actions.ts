@@ -1,12 +1,15 @@
 'use server'
 
-import { createClient } from '@/utils/supabase/server'
+import { authorize } from '@/utils/supabase/auth'
+import { LEADERS } from '@/utils/roles'
 import { revalidatePath } from 'next/cache'
 
 // --- SUBJECTS ---
 
 export async function createSubject(formData: FormData) {
-  const supabase = await createClient()
+  const auth = await authorize(LEADERS)
+  if (!auth.ok) return { success: false, message: auth.error }
+  const { supabase } = auth
 
   const name = formData.get('name') as string
   const code = formData.get('code') as string
@@ -17,13 +20,13 @@ export async function createSubject(formData: FormData) {
 
   const { error } = await supabase
     .from('subjects')
-    .insert({ 
-      name, 
-      code, 
-      category, 
-      teacher_id: teacherId, 
+    .insert({
+      name,
+      code,
+      category,
+      teacher_id: teacherId,
       is_compulsory: isCompulsory,
-      department_target: departmentTarget 
+      department_target: departmentTarget
     })
 
   if (error) return { success: false, message: error.message }
@@ -33,7 +36,9 @@ export async function createSubject(formData: FormData) {
 }
 
 export async function updateSubject(id: string, formData: FormData) {
-  const supabase = await createClient()
+  const auth = await authorize(LEADERS)
+  if (!auth.ok) return { success: false, message: auth.error }
+  const { supabase } = auth
 
   const name = formData.get('name') as string
   const code = formData.get('code') as string
@@ -44,10 +49,10 @@ export async function updateSubject(id: string, formData: FormData) {
 
   const { error } = await supabase
     .from('subjects')
-    .update({ 
-      name, 
-      code, 
-      category, 
+    .update({
+      name,
+      code,
+      category,
       teacher_id: teacherId,
       is_compulsory: isCompulsory,
       department_target: departmentTarget
@@ -61,8 +66,10 @@ export async function updateSubject(id: string, formData: FormData) {
 }
 
 export async function deleteSubject(id: string) {
-  const supabase = await createClient()
-  const { error } = await supabase.from('subjects').delete().eq('id', id)
+  const auth = await authorize(LEADERS)
+  if (!auth.ok) return { success: false, message: auth.error }
+
+  const { error } = await auth.supabase.from('subjects').delete().eq('id', id)
   if (error) return { success: false, message: error.message }
   revalidatePath('/academics/subjects')
   return { success: true, message: 'Subject deleted successfully' }
@@ -71,19 +78,21 @@ export async function deleteSubject(id: string) {
 // --- CLASSES ---
 
 export async function updateClass(id: string, formData: FormData) {
-  const supabase = await createClient()
-  
+  const auth = await authorize(LEADERS)
+  if (!auth.ok) return { success: false, message: auth.error }
+  const { supabase } = auth
+
   // 1. Get all selected teacher IDs
   const teacherIds = formData.getAll('teacherId') as string[]
 
   // 2. Database Transaction (Simulated)
-  
+
   // A. Delete existing assignments for this class
   const { error: deleteError } = await supabase
     .from('class_teachers')
     .delete()
     .eq('class_id', id)
-  
+
   if (deleteError) return { success: false, message: 'Failed to clear old teachers' }
 
   // B. Insert new assignments (only if teachers were selected)
@@ -96,7 +105,7 @@ export async function updateClass(id: string, formData: FormData) {
     const { error: insertError } = await supabase
       .from('class_teachers')
       .insert(rows)
-    
+
     if (insertError) return { success: false, message: 'Failed to assign new teachers' }
   }
 

@@ -4,6 +4,7 @@ import { approveApplication, rejectApplication } from './actions'
 import { Check, X, Loader2, AlertTriangle, UserCheck } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import CredentialsModal from '@/components/dashboard/CredentialsModal'
 
 export default function ReviewButton({ application }: { application: any }) {
   const [loading, setLoading] = useState<'approve' | 'reject' | null>(null)
@@ -11,6 +12,7 @@ export default function ReviewButton({ application }: { application: any }) {
   // Modal States
   const [confirmingApprove, setConfirmingApprove] = useState(false)
   const [confirmingReject, setConfirmingReject] = useState(false)
+  const [logins, setLogins] = useState<{ name: string; email: string; password: string }[] | null>(null)
 
   const handleApprove = async () => {
     setLoading('approve')
@@ -20,6 +22,7 @@ export default function ReviewButton({ application }: { application: any }) {
 
     if (result && result.success) {
       toast.success(result.message)
+      if (result.logins) setLogins(result.logins)
     } else {
       toast.error(result?.error || 'Failed to approve')
     }
@@ -40,6 +43,7 @@ export default function ReviewButton({ application }: { application: any }) {
 
   return (
     <>
+      {logins && <CredentialsModal logins={logins} onClose={() => setLogins(null)} />}
       <div className="flex gap-3">
         <button 
           onClick={() => setConfirmingReject(true)}

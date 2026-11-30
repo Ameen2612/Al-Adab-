@@ -2,6 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { CheckCircle, XCircle, Clock, FileText, User, AlertTriangle } from 'lucide-react'
 import Image from 'next/image'
 import ReviewButton from './ReviewButton'
+import { createAdminClient } from '@/utils/supabase/admin'
 
 // Force fresh data every time
 export const dynamic = 'force-dynamic'
@@ -26,6 +27,17 @@ export default async function AdmissionsPortal() {
     if (!rawError) {
       applications = rawApps
     }
+  }
+
+  // Passport photos live in a private bucket; sign a short-lived link for each
+  // one (access to this page is already limited to administrators).
+  if (applications?.length) {
+    const admin = createAdminClient()
+    applications = await Promise.all(applications.map(async (a: any) => {
+      if (!a.passport_url || a.passport_url.startsWith('http')) return a // empty, or an old public link
+      const { data } = await admin.storage.from('applicant-passports').createSignedUrl(a.passport_url, 60 * 60)
+      return { ...a, passport_url: data?.signedUrl ?? null }
+    }))
   }
 
   const pendingApps = applications?.filter(a => a.status === 'pending') || []

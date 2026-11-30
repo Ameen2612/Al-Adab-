@@ -6,6 +6,7 @@ import { ArrowLeft, Upload, Loader2, CheckCircle, AlertTriangle } from 'lucide-r
 import Link from 'next/link'
 import { bulkCreateStudents } from '../actions'
 import { toast } from 'sonner'
+import CredentialsModal from '@/components/dashboard/CredentialsModal'
 import SpreadsheetInput from './SpreadsheetInput'
 
 export default function BulkUploadPage() {
@@ -17,6 +18,7 @@ export default function BulkUploadPage() {
   
   const [isProcessing, setIsProcessing] = useState(false)
   const [results, setResults] = useState<any>(null)
+  const [logins, setLogins] = useState<{ name: string; email: string; password: string }[] | null>(null)
 
   useEffect(() => {
     const supabase = createClient()
@@ -50,6 +52,7 @@ export default function BulkUploadPage() {
     if (res?.success) {
       toast.success(res.message)
       setResults(res)
+      if (res.logins?.length) setLogins(res.logins)
     } else {
       toast.error('Bulk upload failed')
     }
@@ -104,6 +107,8 @@ export default function BulkUploadPage() {
 
         </div>
       </div>
+
+      {logins && <CredentialsModal logins={logins} onClose={() => setLogins(null)} />}
 
       {/* Results Report */}
       {results && (

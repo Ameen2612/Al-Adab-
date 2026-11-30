@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { notFound, useRouter } from 'next/navigation' // 👈 Import useRouter
 import { useEffect, useState, use } from 'react'
 import { toast } from 'sonner'
+import CredentialsModal from '@/components/dashboard/CredentialsModal'
 
 export default function EditStudentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
@@ -20,6 +21,7 @@ export default function EditStudentPage({ params }: { params: Promise<{ id: stri
   const [loading, setLoading] = useState(true)
   const [loginEmail, setLoginEmail] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const [logins, setLogins] = useState<{ name: string; email: string; password: string }[] | null>(null)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -76,7 +78,7 @@ export default function EditStudentPage({ params }: { params: Promise<{ id: stri
   }
 
   const handleLoginReset = async () => {
-    if(!confirm(`This will reset the student's password to 'password123'. Continue?`)) return
+    if(!confirm(`This will issue a new random password for this student. Continue?`)) return
     
     setIsResetting(true)
     const res = await generateStudentLogin(student.id, student.profile_id, student.admission_number)
@@ -84,6 +86,7 @@ export default function EditStudentPage({ params }: { params: Promise<{ id: stri
 
     if (res?.success) {
       toast.success(res.message)
+      if (res.logins) setLogins(res.logins)
     } else {
       toast.error(res?.error)
     }
@@ -103,6 +106,7 @@ export default function EditStudentPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="max-w-3xl mx-auto pb-20">
+      {logins && <CredentialsModal logins={logins} onClose={() => setLogins(null)} />}
       <div className="flex items-center gap-4 mb-8">
         <Link href="/students" className="p-2 hover:bg-slate-100 rounded-full text-slate-500">
           <ArrowLeft className="w-6 h-6" />

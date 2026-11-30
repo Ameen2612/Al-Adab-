@@ -1,13 +1,16 @@
 'use server'
 
-import { createClient } from '@/utils/supabase/server'
+import { authorize } from '@/utils/supabase/auth'
+import { LEADERS } from '@/utils/roles'
 import { revalidatePath } from 'next/cache'
 
 // ... addPeriod / deletePeriod (Legacy, can ignore) ...
 
 // 👇 UPDATED: Bulk Update with Department Support
 export async function bulkUpdateTimetable(classId: string, periods: any[]) {
-  const supabase = await createClient()
+  const auth = await authorize(LEADERS)
+  if (!auth.ok) return { error: auth.error }
+  const { supabase } = auth
 
   // 1. Clear existing
   const { error: deleteError } = await supabase
