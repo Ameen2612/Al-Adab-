@@ -22,6 +22,13 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
   const isTeacher = profile?.role === 'teacher'
   const isAdmin = profile?.role === 'admin' || profile?.role === 'principal'
 
+  const canReset = profile?.role === 'admin' || profile?.role === 'proprietor'
+  let pendingResets = 0
+  if (canReset) {
+    const { count } = await supabase.from('password_reset_requests').select('id', { count: 'exact', head: true }).eq('status', 'pending')
+    pendingResets = count || 0
+  }
+
   // 2. Fetch Classes
   const { data: classes } = await supabase
     .from('classes')
@@ -97,6 +104,12 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
         </div>
         
         {isAdmin && (
+          <div className="flex flex-wrap gap-3">
+          {canReset && (
+            <Link href="/students/reset-requests" className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50">
+              Reset requests{pendingResets ? ` (${pendingResets})` : ''}
+            </Link>
+          )}
           <Link 
             href="/students/new"
             className="inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-5 py-2.5 rounded-lg hover:bg-slate-800 transition-all font-medium shadow-lg shadow-slate-900/20 active:scale-95"
@@ -104,6 +117,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
             <Plus className="w-5 h-5" />
             <span>Add Student</span>
           </Link>
+          </div>
         )}
       </div>
 

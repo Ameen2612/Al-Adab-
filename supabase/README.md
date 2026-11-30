@@ -7,6 +7,8 @@ Each file is safe to run again.
 | --- | --- |
 | `20261130000001_add_finance_roles.sql` | Adds the `bursar` and `proprietor` roles. Run it alone first. |
 | `20261130000002_security_baseline.sql` | Turns on row-level security everywhere, replaces the old policies, closes the open file uploads, creates the private passport bucket. |
+| `20261130000003_finance_core.sql` | Finance tables, receipts, expenses, views. |
+| `20261130000004_reset_requests.sql` | Student password-reset requests for the school office. |
 
 Also, in the Supabase dashboard:
 
