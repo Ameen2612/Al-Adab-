@@ -6,6 +6,7 @@ export const metadata = { title: 'About | Al-Adab Group of Schools' }
 const pillars = [
   { t: 'Academic excellence', d: 'National curriculum with focused WAEC, NECO and JAMB preparation in Sciences, Arts and Commercial.' },
   { t: 'Islamic Tarbiyah', d: 'Tahfeez, Arabic and Fiqh sit inside the daily timetable, not after it.' },
+  { t: 'Practical skills & extracurriculars', d: 'Clubs, sports and hands-on activities that build confidence, teamwork and skills beyond the textbook.' },
   { t: 'Discipline & service', d: 'Clear expectations, respect for teachers and each other, and a habit of service.' },
 ]
 
@@ -76,7 +77,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-6 pt-24">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">How we teach</p>
         <h2 className="mb-7 mt-2 font-display text-3xl font-extrabold md:text-4xl">Character first, then results</h2>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p) => (
             <div key={p.t} className="rounded-2xl bg-brand-50 p-7">
               <h3 className="font-display text-xl font-extrabold">{p.t}</h3>

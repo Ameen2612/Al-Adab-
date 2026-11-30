@@ -85,7 +85,10 @@ export default function LoginPage() {
                 </div>
               </div>
               <div>
-                <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-slate-700">Password</label>
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label htmlFor="password" className="text-sm font-semibold text-slate-700">Password</label>
+                  <Link href="/forgot-password" className="text-sm font-bold text-brand-600 hover:text-brand-700">Forgot password?</Link>
+                </div>
                 <div className="relative">
                   <Lock className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
                   <input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} placeholder="••••••••" />
