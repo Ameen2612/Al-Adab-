@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
 import { Mail, Lock, Loader2, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -38,119 +39,71 @@ export default function LoginPage() {
     }
   }
 
+  const field = 'block w-full rounded-xl border border-brand-200 py-3 pl-10 pr-3 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20'
   return (
-    <div className="w-full min-h-screen grid lg:grid-cols-2">
-      
-      {/* LEFT SIDE: Visuals (Hidden on mobile) */}
-      <div className="hidden lg:flex flex-col justify-between bg-brand-900 text-white p-12 relative overflow-hidden">
-        {/* Abstract Background Circle */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-800 opacity-50 blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-indigo-600 opacity-50 blur-3xl"></div>
-
-        {/* Content */}
-        <div className="relative z-10">
-          <h2 className="text-2xl font-bold tracking-tight">AL-ADAB SCHOOL</h2>
-        </div>
-        
-        <div className="relative z-10">
-          <h1 className="text-5xl font-extrabold leading-tight mb-6">
-            Building the <br/> Leaders of <br/> <span className="text-brand-300">The Future.</span>
-          </h1>  
-          <p className="text-brand-200 text-lg max-w-md">
-            Access your dashboard to view results, pay fees, and track academic progress securely.
-          </p>
-        </div>
-
-        <div className="relative z-10 text-sm text-brand-300">
-          &copy; {new Date().getFullYear()} Al-Adab School. All rights reserved.
+    <div className="grid min-h-screen w-full lg:grid-cols-2">
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-brand-900 p-12 text-white lg:flex">
+        <Image src="/school.jpg" alt="" fill priority className="object-cover opacity-25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-900/40 to-brand-950" />
+        <Link href="/" className="relative flex items-center gap-3">
+          <Image src="/logo.png" alt="" width={52} height={52} className="h-[52px] w-[52px] object-contain" />
+          <span className="font-display text-2xl font-extrabold">Al-Adab</span>
+        </Link>
+        <div className="relative">
+          <h1 className="max-w-md font-display text-5xl font-extrabold leading-[1.08]">Knowledge is light.</h1>
+          <p className="mt-4 max-w-md text-lg text-brand-100">Staff, parents and students sign in here to reach results, attendance and fees.</p>
         </div>
       </div>
 
-      {/* RIGHT SIDE: The Form */}
-      <div className="flex flex-col justify-center items-center p-8 bg-gray-50">
-        <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
-          
-          <div className="mb-8 text-center">
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h2>
-            <p className="text-gray-500">Please enter your details to sign in.</p>
+      <div className="flex flex-col bg-white">
+        <div className="relative overflow-hidden bg-brand-900 px-6 pb-14 pt-10 text-white lg:hidden">
+          <Image src="/school.jpg" alt="" fill className="object-cover opacity-20" />
+          <div className="relative">
+            <Link href="/" className="flex items-center gap-2.5">
+              <Image src="/logo.png" alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+              <span className="font-display text-xl font-extrabold">Al-Adab</span>
+            </Link>
+            <p className="mt-8 font-display text-3xl font-extrabold leading-tight">Knowledge is light.</p>
           </div>
+        </div>
 
-          {/* Error Message Alert */}
-          {error && (
-            <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded">
-              {error}
-            </div>
-          )}
-
-          <form onSubmit={handleLogin} className="space-y-6">
-            
-            {/* Email Input */}
+        <div className="-mt-6 flex flex-1 items-center justify-center rounded-t-3xl bg-white p-6 lg:mt-0 lg:rounded-none lg:p-12">
+          <div className="w-full max-w-sm space-y-7">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Mail className="h-5 w-5 text-gray-400" />
-                </div>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
-                  placeholder="parent@example.com"
-                />
-              </div>
+              <h2 className="font-display text-3xl font-extrabold">Welcome back</h2>
+              <p className="mt-2 text-slate-600">Enter your details to sign in.</p>
             </div>
 
-            {/* Password Input */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-gray-400" />
+            {error && <div role="alert" className="rounded-xl border-l-4 border-red-500 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+
+            <form onSubmit={handleLogin} className="space-y-5">
+              <div>
+                <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-slate-700">Email address</label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                  <input id="email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={field} placeholder="you@example.com" />
                 </div>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
-                  placeholder="••••••••"
-                />
               </div>
-              {/* <div className="flex justify-end mt-2">
-                <a href="#" className="text-sm text-brand-600 hover:text-brand-500">Forgot password?</a>
-              </div> */}
-            </div>
+              <div>
+                <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-slate-700">Password</label>
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                  <input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} placeholder="••••••••" />
+                </div>
+              </div>
+              <button type="submit" disabled={loading} className="flex w-full items-center justify-center rounded-xl bg-brand-600 px-4 py-3.5 font-bold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70">
+                {loading ? (<><Loader2 className="-ml-1 mr-2 h-5 w-5 animate-spin" />Signing in...</>) : (<>Sign in <ArrowRight className="ml-2 h-5 w-5" /></>)}
+              </button>
+            </form>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-white bg-brand-900 hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 font-medium transition-all disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="animate-spin -ml-1 mr-2 h-5 w-5" />
-                  Signing in...
-                </>
-              ) : (
-                <>
-                  Sign In <ArrowRight className="ml-2 h-5 w-5" />
-                </>
-              )}
-            </button>
-          </form>
-
-          <div className="mt-8 text-center">
-            <p className="text-sm text-gray-600">
-              Don't have an account?{' '}
-              <Link href="/admissions" className="font-medium text-brand-600 hover:text-brand-500">
-                Apply for Admission
-              </Link>
+            <p className="text-sm leading-relaxed text-slate-500">
+              New accounts are created by the school. First time here? Use the password the school gave you, then choose your own.
             </p>
+            <div className="flex items-center justify-between text-sm font-bold text-brand-600">
+              <Link href="/" className="hover:text-brand-700">&larr; Back to school website</Link>
+              <Link href="/admissions" className="hover:text-brand-700">Apply for admission</Link>
+            </div>
           </div>
-
         </div>
       </div>
     </div>

@@ -1,64 +1,68 @@
 import { createClient } from '@/utils/supabase/server'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+
+export const revalidate = 300
+export const metadata = { title: 'School news | Al-Adab Group of Schools' }
+
+const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+
+function Cover({ post }: { post: any }) {
+  return post.image_url ? (
+    <Image src={post.image_url} alt={post.title} fill sizes="(max-width:1024px) 100vw, 40vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+  ) : (
+    <div className="absolute inset-0 flex items-center justify-center bg-brand-100 font-display text-5xl font-extrabold text-brand-300">Aa</div>
+  )
+}
 
 export default async function BlogPage() {
   const supabase = await createClient()
-  const { data: posts } = await supabase.from('posts').select('*').eq('published', true).order('created_at', { ascending: false })
+  const { data } = await supabase.from('posts').select('*').eq('published', true).order('created_at', { ascending: false })
+  const posts = data || []
+  const [latest, ...rest] = posts
 
   return (
-    <div className="bg-white min-h-screen pb-20">
-      
-      {/* Header */}
-      <div className="bg-slate-900 text-white py-20 px-6 text-center">
-        <h1 className="text-4xl font-bold mb-4">School News</h1>
-        <p className="text-slate-400">Updates, stories, and achievements from Al-Adab.</p>
+    <div className="min-h-screen bg-brand-50 pb-24">
+      <div className="mx-auto max-w-7xl px-6 pt-16">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600">School news</p>
+        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] md:text-6xl">Updates, stories and achievements</h1>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts?.map((post) => (
-            <Link key={post.id} href={`/blog/${post.slug}`} className="group flex flex-col bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all">
-              
-              {/* Image */}
-              <div className="aspect-[16/9] bg-slate-100 relative overflow-hidden">
-                {post.image_url ? (
-                  <Image 
-                    src={post.image_url} 
-                    alt={post.title} 
-                    fill 
-                    className="object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-brand-50 flex items-center justify-center text-brand-200 font-bold text-4xl">Aa</div>
-                )}
-              </div>
+      <div className="mx-auto max-w-7xl space-y-8 px-6 pt-10">
+        {latest && (
+          <Link href={`/blog/${latest.slug}`} className="group grid overflow-hidden rounded-3xl bg-brand-900 text-white lg:grid-cols-2">
+            <div className="relative min-h-[260px] lg:min-h-[340px]"><Cover post={latest} /></div>
+            <div className="flex flex-col justify-center p-8 md:p-12">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-300">Latest · {day(latest.created_at)}</p>
+              <h2 className="mb-4 mt-3 font-display text-3xl font-extrabold leading-tight md:text-4xl">{latest.title}</h2>
+              <p className="mb-6 line-clamp-3 text-brand-100">{latest.excerpt}</p>
+              <span className="inline-flex items-center gap-2 self-start rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-900">
+                Read the story <ArrowRight className="h-4 w-4" />
+              </span>
+            </div>
+          </Link>
+        )}
 
-              {/* Content */}
-              <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center gap-2 text-xs text-slate-400 mb-3">
-                  <Calendar className="w-3 h-3" />
-                  {new Date(post.created_at).toLocaleDateString()}
+        {rest.length > 0 && (
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {rest.map((post) => (
+              <Link key={post.id} href={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-brand-100 bg-white transition-shadow hover:shadow-xl">
+                <div className="relative aspect-[16/10] overflow-hidden bg-brand-100"><Cover post={post} /></div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-xs font-bold text-brand-600">{day(post.created_at)}</p>
+                  <h3 className="mb-2 mt-2 line-clamp-2 font-display text-xl font-extrabold leading-tight group-hover:text-brand-600">{post.title}</h3>
+                  <p className="line-clamp-3 text-sm text-slate-600">{post.excerpt}</p>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-600 transition-colors line-clamp-2">
-                  {post.title}
-                </h3>
-                <p className="text-slate-500 text-sm line-clamp-3 mb-4 flex-1">
-                  {post.excerpt}
-                </p>
-                <span className="text-brand-600 text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
-                  Read Article <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
+              </Link>
+            ))}
+          </div>
+        )}
 
-            </Link>
-          ))}
-        </div>
-
-        {posts?.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-slate-400 text-lg">No news articles published yet.</p>
+        {posts.length === 0 && (
+          <div className="rounded-3xl border border-dashed border-brand-200 bg-white p-12 text-center">
+            <p className="font-display text-2xl font-extrabold">News and announcements will appear here</p>
+            <p className="mx-auto mt-2 max-w-md text-slate-600">Check back soon for updates from the school.</p>
           </div>
         )}
       </div>

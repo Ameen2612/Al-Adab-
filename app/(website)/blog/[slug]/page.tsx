@@ -12,7 +12,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     .from('posts')
     .select('*')
     .eq('slug', slug)
-    .single()
+    .eq('published', true)
+    .maybeSingle()
 
   if (!post) notFound()
 
@@ -23,13 +24,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {post.image_url && (
         <div className="relative h-[60vh] w-full">
           <Image src={post.image_url} alt={post.title} fill className="object-cover" priority />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-950/90 to-transparent"></div>
           <div className="absolute bottom-0 left-0 w-full p-6 md:p-12 text-white max-w-5xl mx-auto">
-             <Link href="/blog" className="inline-flex items-center gap-2 text-slate-300 hover:text-white mb-6 transition-colors">
+             <Link href="/blog" className="inline-flex items-center gap-2 text-brand-100 hover:text-white mb-6 transition-colors">
                <ArrowLeft className="w-4 h-4" /> Back to News
              </Link>
-             <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4">{post.title}</h1>
-             <div className="flex items-center gap-6 text-sm text-slate-300">
+             <h1 className="text-4xl md:text-6xl font-display font-extrabold leading-tight mb-4">{post.title}</h1>
+             <div className="flex items-center gap-6 text-sm text-brand-100">
                <span className="flex items-center gap-2"><Calendar className="w-4 h-4" /> {new Date(post.created_at).toDateString()}</span>
                <span className="flex items-center gap-2"><User className="w-4 h-4" /> {post.author}</span>
              </div>
@@ -49,7 +50,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         )}
         
-        <div className="prose prose-lg prose-slate prose-blue max-w-none">
+        <div className="prose prose-lg prose-slate max-w-none">
           {/* Simple line break rendering for now */}
           {post.content.split('\n').map((paragraph: string, i: number) => (
             <p key={i} className="mb-4 text-slate-700 leading-relaxed">
