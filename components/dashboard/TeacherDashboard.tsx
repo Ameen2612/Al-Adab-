@@ -30,8 +30,8 @@ export default async function TeacherDashboard({ userId, profile }: { userId: st
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Staff Dashboard</h1>
           <p className="text-gray-500">
-            Welcome back, <span className="font-semibold text-blue-600">{profile.first_name}</span>.
-            {profile.specialization && <span className="text-xs ml-2 bg-blue-50 text-blue-600 px-2 py-1 rounded-full">{profile.specialization} Teacher</span>}
+            Welcome back, <span className="font-semibold text-brand-600">{profile.first_name}</span>.
+            {profile.specialization && <span className="text-xs ml-2 bg-brand-50 text-brand-600 px-2 py-1 rounded-full">{profile.specialization} Teacher</span>}
           </p>
         </div>
       </div>
@@ -48,7 +48,7 @@ export default async function TeacherDashboard({ userId, profile }: { userId: st
                   {myClass ? `Class Teacher for ${myClass.name}` : "No class assigned."}
                 </p>
               </div>
-              <div className="p-3 bg-blue-100 text-blue-600 rounded-xl"><Users className="w-6 h-6" /></div>
+              <div className="p-3 bg-brand-100 text-brand-600 rounded-xl"><Users className="w-6 h-6" /></div>
             </div>
             
             {myClass && (
@@ -71,8 +71,8 @@ export default async function TeacherDashboard({ userId, profile }: { userId: st
               <h4 className="font-bold text-slate-800">Upload Results</h4>
             </Link>
             
-            <Link href="/academics/subjects" className="p-5 bg-white border border-slate-200 rounded-xl hover:border-blue-500 hover:shadow-md transition-all group">
-              <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform"><BookOpen className="w-5 h-5" /></div>
+            <Link href="/academics/subjects" className="p-5 bg-white border border-slate-200 rounded-xl hover:border-brand-500 hover:shadow-md transition-all group">
+              <div className="w-10 h-10 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform"><BookOpen className="w-5 h-5" /></div>
               <h4 className="font-bold text-slate-800">Curriculum</h4>
             </Link>
           </div>

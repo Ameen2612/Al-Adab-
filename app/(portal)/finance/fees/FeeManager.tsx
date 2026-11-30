@@ -54,14 +54,14 @@ export default function FeeManager({ classes, fees }: { classes: any[], fees: an
       <div className="lg:col-span-1">
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-24">
           <h2 className="font-bold text-slate-900 mb-6 flex items-center gap-2">
-            <Tag className="w-5 h-5 text-blue-600" />
+            <Tag className="w-5 h-5 text-brand-600" />
             Add New Fee
           </h2>
 
           <form ref={formRef} action={handleCreate} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Target Class</label>
-              <select name="classId" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500">
+              <select name="classId" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-slate-50 focus:bg-white focus:ring-2 focus:ring-brand-500">
                 <option value="">Select Class...</option>
                 {classes?.map((c: any) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
@@ -71,7 +71,7 @@ export default function FeeManager({ classes, fees }: { classes: any[], fees: an
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Term</label>
-              <select name="term" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500">
+              <select name="term" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-slate-50 focus:bg-white focus:ring-2 focus:ring-brand-500">
                 <option value="1st Term">1st Term</option>
                 <option value="2nd Term">2nd Term</option>
                 <option value="3rd Term">3rd Term</option>
@@ -80,12 +80,12 @@ export default function FeeManager({ classes, fees }: { classes: any[], fees: an
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Amount (₦)</label>
-              <input name="amount" type="number" required placeholder="e.g. 50000" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-mono" />
+              <input name="amount" type="number" required placeholder="e.g. 50000" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 font-mono" />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-              <input name="description" type="text" required placeholder="e.g. Tuition" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              <input name="description" type="text" required placeholder="e.g. Tuition" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
 
             <button disabled={isCreating} className="w-full py-2.5 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 mt-4 disabled:opacity-50">
@@ -100,11 +100,11 @@ export default function FeeManager({ classes, fees }: { classes: any[], fees: an
         <h2 className="font-bold text-slate-900 mb-2">Active Fee Structures</h2>
         
         {fees?.map((fee: any) => (
-          <div key={fee.id} className="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex items-center justify-between group hover:border-blue-400 transition-colors">
+          <div key={fee.id} className="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex items-center justify-between group hover:border-brand-400 transition-colors">
             <div>
               <div className="flex items-center gap-3 mb-1">
                 <span className="font-bold text-slate-900 text-lg">{fee.classes?.name}</span>
-                <span className="px-2 py-0.5 rounded text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">{fee.term}</span>
+                <span className="px-2 py-0.5 rounded text-xs font-bold bg-brand-50 text-brand-700 border border-brand-100">{fee.term}</span>
               </div>
               <p className="text-slate-500 text-sm">{fee.description}</p>
             </div>
@@ -119,7 +119,7 @@ export default function FeeManager({ classes, fees }: { classes: any[], fees: an
               <div className="flex gap-1 items-center bg-slate-50 p-1 rounded-lg border border-slate-100">
                 <button 
                   onClick={() => setEditingFee(fee)}
-                  className="p-2 text-slate-400 hover:text-blue-600 hover:bg-white rounded-md transition-all"
+                  className="p-2 text-slate-400 hover:text-brand-600 hover:bg-white rounded-md transition-all"
                   title="Edit Fee"
                 >
                   <Pencil className="w-4 h-4" />

@@ -203,7 +203,7 @@ export default function EditStudentPage({ params }: { params: Promise<{ id: stri
                  <button 
                    type="button"
                    onClick={copyToClipboard}
-                   className="p-2 bg-white border border-slate-300 rounded text-slate-500 hover:text-blue-600 hover:border-blue-500 transition-colors"
+                   className="p-2 bg-white border border-slate-300 rounded text-slate-500 hover:text-brand-600 hover:border-brand-500 transition-colors"
                    title="Copy Email"
                  >
                    {copied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
@@ -231,7 +231,7 @@ export default function EditStudentPage({ params }: { params: Promise<{ id: stri
 
         <div className="bg-slate-50 p-6 flex justify-end gap-4 border-t border-slate-200">
           <Link href="/students" className="px-6 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-100">Cancel</Link>
-          <button type="submit" disabled={isSaving} className="px-6 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 flex items-center gap-2">
+          <button type="submit" disabled={isSaving} className="px-6 py-2.5 rounded-lg bg-brand-600 text-white font-medium hover:bg-brand-700 flex items-center gap-2">
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin"/> : <Save className="w-4 h-4" />}
             Update Student
           </button>

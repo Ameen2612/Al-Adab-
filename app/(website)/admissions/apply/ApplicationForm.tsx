@@ -45,7 +45,7 @@ export default function ApplicationForm({ classes }: { classes: any[] }) {
       {/* Section 1: Student Info */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <div className="px-6 py-4 bg-slate-50/50 border-b border-slate-100 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center">
             <User className="w-4 h-4" />
           </div>
           <h3 className="font-bold text-slate-900">Student Information</h3>
@@ -54,16 +54,16 @@ export default function ApplicationForm({ classes }: { classes: any[] }) {
         <div className="p-6 md:p-8 grid md:grid-cols-2 gap-6">
           <div className="space-y-1.5">
             <label className="text-sm font-semibold text-slate-700">First Name</label>
-            <input name="firstName" required type="text" placeholder="e.g. Ibrahim" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-400" />
+            <input name="firstName" required type="text" placeholder="e.g. Ibrahim" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all placeholder:text-slate-400" />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-semibold text-slate-700">Last Name</label>
-            <input name="lastName" required type="text" placeholder="e.g. Musa" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-400" />
+            <input name="lastName" required type="text" placeholder="e.g. Musa" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all placeholder:text-slate-400" />
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-semibold text-slate-700">Gender</label>
             <div className="relative">
-              <select name="gender" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all appearance-none bg-white">
+              <select name="gender" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all appearance-none bg-white">
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>
@@ -74,7 +74,7 @@ export default function ApplicationForm({ classes }: { classes: any[] }) {
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-semibold text-slate-700">Date of Birth</label>
-            <input name="dob" type="date" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-slate-600" />
+            <input name="dob" type="date" className="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all text-slate-600" />
           </div>
         </div>
       </div>
@@ -134,9 +134,9 @@ export default function ApplicationForm({ classes }: { classes: any[] }) {
              
              {/* Upload Area */}
              <div className="relative group cursor-pointer flex-1 w-full">
-               <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 flex flex-col items-center justify-center bg-slate-50 group-hover:bg-slate-100 group-hover:border-blue-400 transition-all h-64">
+               <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 flex flex-col items-center justify-center bg-slate-50 group-hover:bg-slate-100 group-hover:border-brand-400 transition-all h-64">
                   <div className="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                     <Upload className="w-8 h-8 text-blue-600" />
+                     <Upload className="w-8 h-8 text-brand-600" />
                   </div>
                   <p className="text-sm font-medium text-slate-900">Click to upload Passport</p>
                   <p className="text-xs text-slate-500 mt-1">JPG, PNG up to 2MB</p>

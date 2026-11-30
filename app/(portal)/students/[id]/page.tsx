@@ -49,14 +49,14 @@ export default async function StudentProfilePage({ params }: { params: Promise<{
         {/* Left Column: ID Card */}
         <div className="md:col-span-1 space-y-6">
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col items-center text-center">
-             <div className="w-24 h-24 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl font-bold mb-4">
+             <div className="w-24 h-24 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-3xl font-bold mb-4">
                 {student.profiles?.first_name?.[0]}{student.profiles?.last_name?.[0]}
              </div>
              <h1 className="text-xl font-bold text-slate-900">
                {student.profiles?.first_name} {student.profiles?.last_name}
              </h1>
              <p className="text-slate-500 text-sm mt-1">{student.admission_number}</p>
-             <div className="mt-4 px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-bold uppercase tracking-wide border border-blue-100">
+             <div className="mt-4 px-3 py-1 bg-brand-50 text-brand-700 rounded-full text-xs font-bold uppercase tracking-wide border border-brand-100">
                {student.classes?.name || 'Unassigned'}
              </div>
           </div>
@@ -131,7 +131,7 @@ export default async function StudentProfilePage({ params }: { params: Promise<{
                <div className="flex gap-2">
                  <Link 
                    href={`/results/student/${student.id}?term=1st Term`}
-                   className="flex-1 py-2 bg-blue-600 text-white text-sm font-bold rounded-lg text-center hover:bg-blue-700 transition-colors"
+                   className="flex-1 py-2 bg-brand-600 text-white text-sm font-bold rounded-lg text-center hover:bg-brand-700 transition-colors"
                  >
                    View Report Sheet
                  </Link>

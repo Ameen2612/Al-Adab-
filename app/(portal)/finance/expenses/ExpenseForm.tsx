@@ -20,7 +20,7 @@ export default function ExpenseForm({ categories, accounts }: { categories: { id
     else toast.error(res?.error || 'Could not save')
   }
 
-  const input = 'w-full p-2.5 border border-slate-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-green-600'
+  const input = 'w-full p-2.5 border border-slate-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-brand-500'
 
   return (
     <form ref={ref} action={submit} className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 grid sm:grid-cols-6 gap-3">
@@ -36,7 +36,7 @@ export default function ExpenseForm({ categories, accounts }: { categories: { id
         {accounts.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
       </select>
       <input name="payee" placeholder="Paid to (optional)" className={`${input} sm:col-span-1`} />
-      <button disabled={busy} className="sm:col-span-1 py-2.5 bg-green-700 text-white rounded-lg font-bold hover:bg-green-800 disabled:opacity-50 flex items-center justify-center gap-1">
+      <button disabled={busy} className="sm:col-span-1 py-2.5 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-1">
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Plus className="w-4 h-4" /> Add</>}
       </button>
     </form>

@@ -39,21 +39,21 @@ export default function ContactPage() {
             <h2 className="text-3xl font-bold mb-8">Get in Touch</h2>
             <div className="space-y-8">
               <div className="flex gap-4 items-start">
-                <MapPin className="w-6 h-6 text-blue-400 mt-1" />
+                <MapPin className="w-6 h-6 text-brand-400 mt-1" />
                 <div>
                   <h4 className="font-bold text-lg">Visit Us</h4>
                   <p className="text-slate-400">Al-Adab Group Of Schools,<br/>Gbede-Ogun Area, Off Akanran Rd., Ibadan.</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <Phone className="w-6 h-6 text-blue-400 mt-1" />
+                <Phone className="w-6 h-6 text-brand-400 mt-1" />
                 <div>
                   <h4 className="font-bold text-lg">Call Us</h4>
                   <p className="text-slate-400">+234 906 433 0233<br/>+234 907 142 9027</p>
                 </div>
               </div>
               <div className="flex gap-4 items-start">
-                <Mail className="w-6 h-6 text-blue-400 mt-1" />
+                <Mail className="w-6 h-6 text-brand-400 mt-1" />
                 <div>
                   <h4 className="font-bold text-lg">Email Us</h4>
                   <p className="text-slate-400">aladab008@gmail.com</p>
@@ -68,20 +68,20 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="text-sm font-semibold text-slate-700">Name</label>
-                <input name="name" required type="text" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="name" required type="text" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
               <div>
                 <label className="text-sm font-semibold text-slate-700">Email</label>
-                <input name="email" required type="email" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="email" required type="email" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
               <div>
                 <label className="text-sm font-semibold text-slate-700">Message</label>
-                <textarea name="message" required rows={4} className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                <textarea name="message" required rows={4} className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500"></textarea>
               </div>
               <button 
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
+                className="w-full py-3 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 transition-colors flex items-center justify-center gap-2 disabled:opacity-70"
               >
                 <Send className="w-4 h-4" /> Send Email
               </button>

@@ -37,7 +37,7 @@ export default async function WebsiteAdminPage() {
     <div className="max-w-6xl mx-auto pb-20 space-y-12">
       
       <div className="flex items-center gap-4 mb-8">
-        <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
+        <div className="p-3 bg-brand-100 text-brand-600 rounded-xl">
           <Globe className="w-6 h-6" />
         </div>
         <div>
@@ -65,7 +65,7 @@ export default async function WebsiteAdminPage() {
       {/* Gallery Section */}
       <section>
         <div className="flex items-center gap-2 mb-6 border-b border-slate-200 pb-2">
-          <ImageIcon className="w-5 h-5 text-blue-600" />
+          <ImageIcon className="w-5 h-5 text-brand-600" />
           <h2 className="text-lg font-bold text-slate-800">Photo Gallery</h2>
         </div>
         <GalleryManager images={gallery} />

@@ -8,7 +8,7 @@ import ExpenseActions from './ExpenseActions'
 
 const badge: Record<string, string> = {
   pending: 'bg-orange-100 text-orange-700',
-  approved: 'bg-green-100 text-green-700',
+  approved: 'bg-green-100 text-brand-600',
   rejected: 'bg-red-100 text-red-700',
   void: 'bg-slate-100 text-slate-500',
 }
@@ -49,7 +49,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
       <div className="flex gap-2 my-6 text-sm">
         {[['', 'All'], ['pending', 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected'], ['void', 'Void']].map(([v, l]) => (
           <Link key={v} href={v ? `/finance/expenses?status=${v}` : '/finance/expenses'}
-            className={`px-3 py-1.5 rounded-full border ${((status || '') === v) ? 'bg-green-700 text-white border-green-700' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>{l}</Link>
+            className={`px-3 py-1.5 rounded-full border ${((status || '') === v) ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>{l}</Link>
         ))}
       </div>
 

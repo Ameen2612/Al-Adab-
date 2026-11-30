@@ -36,7 +36,7 @@ export default function SubjectToolbar() {
       <select 
         value={level}
         onChange={(e) => handleFilter('level', e.target.value)}
-        className="px-3 py-1.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white shadow-sm"
+        className="px-3 py-1.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-500 bg-white shadow-sm"
       >
         <option value="">All Levels</option>
         <option value="Junior">Junior Secondary</option>
@@ -48,7 +48,7 @@ export default function SubjectToolbar() {
         value={dept}
         onChange={(e) => handleFilter('dept', e.target.value)}
         disabled={level === 'Junior'} // Juniors don't have depts usually
-        className="px-3 py-1.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-3 py-1.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-brand-500 bg-white shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <option value="">All Departments</option>
         <option value="General">General</option>

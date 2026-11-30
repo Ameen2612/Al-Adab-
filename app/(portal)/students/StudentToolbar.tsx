@@ -41,7 +41,7 @@ export default function StudentToolbar({ classes }: { classes: any[] }) {
           placeholder="Search by name or admission number..." 
           defaultValue={searchParams.get('q')?.toString()}
           onChange={(e) => handleSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50 focus:bg-white transition-colors"
+          className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors"
         />
       </div>
 
@@ -53,7 +53,7 @@ export default function StudentToolbar({ classes }: { classes: any[] }) {
           <select 
             onChange={(e) => handleClassFilter(e.target.value)}
             defaultValue={searchParams.get('classId')?.toString()}
-            className="appearance-none px-4 py-2.5 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-medium pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+            className="appearance-none px-4 py-2.5 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-medium pr-10 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
           >
             <option value="">All Classes</option>
             {classes.map((c) => (

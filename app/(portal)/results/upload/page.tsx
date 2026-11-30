@@ -68,7 +68,7 @@ export default async function ResultUploadPage({ searchParams }: { searchParams:
   return (
     <div className="max-w-6xl mx-auto pb-20">
       <div className="flex items-center gap-4 mb-8">
-         <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
+         <div className="p-3 bg-brand-100 text-brand-600 rounded-xl">
            <BookOpen className="w-6 h-6" />
          </div>
          <div>

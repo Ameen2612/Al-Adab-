@@ -30,7 +30,7 @@ export default async function FeeSetupPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Fee Configuration</h1>
           <p className="text-slate-500">
-            Set fees for the <span className="font-bold text-blue-600">{session?.name || 'Current'}</span> session.
+            Set fees for the <span className="font-bold text-brand-600">{session?.name || 'Current'}</span> session.
           </p>
         </div>
       </div>

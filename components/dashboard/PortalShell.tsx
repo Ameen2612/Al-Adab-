@@ -20,7 +20,7 @@ export default function PortalShell({
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-brand-50 flex">
 
       {/* 1. DESKTOP SIDEBAR (Hidden on Mobile) */}
       <div className="hidden md:flex fixed left-0 top-0 bottom-0 z-50 h-full">
@@ -37,7 +37,7 @@ export default function PortalShell({
           ></div>
 
           {/* Sidebar Panel */}
-          <div className="absolute left-0 top-0 bottom-0 w-64 bg-slate-900 shadow-2xl transition-transform transform translate-x-0">
+          <div className="absolute left-0 top-0 bottom-0 w-64 bg-brand-900 shadow-2xl transition-transform transform translate-x-0">
             <div className="relative h-full flex flex-col">
               <button
                 onClick={() => setSidebarOpen(false)}

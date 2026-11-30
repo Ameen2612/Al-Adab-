@@ -47,9 +47,9 @@ export default function StaffListClient({
         {/* Add Button - DYNAMIC TEXT */}
         <button 
           onClick={() => setIsAddModalOpen(true)}
-          className="border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-8 hover:border-blue-500 hover:bg-blue-50/50 transition-all group min-h-[200px] cursor-pointer select-none"
+          className="border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-8 hover:border-brand-500 hover:bg-brand-50/50 transition-all group min-h-[200px] cursor-pointer select-none"
         >
-          <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+          <div className="w-12 h-12 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
             <Plus className="w-6 h-6" />
           </div>
           <p className="font-bold text-slate-700">Add New Staff</p>
@@ -67,18 +67,18 @@ export default function StaffListClient({
 
           return (
             <div key={member.id} className={`p-6 rounded-xl border shadow-sm relative group transition-colors flex flex-col justify-between cursor-default select-none ${
-              isMe ? 'bg-blue-50/50 border-blue-200 ring-1 ring-blue-200' : 'bg-white border-slate-200 hover:border-blue-300'
+              isMe ? 'bg-brand-50/50 border-brand-200 ring-1 ring-brand-200' : 'bg-white border-slate-200 hover:border-brand-300'
             }`}>
               <div>
                 <div className="flex justify-between items-start mb-4">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-white shadow-sm ${
-                    isAdmin ? 'bg-purple-600' : isPrincipal ? 'bg-orange-600' : 'bg-blue-600'
+                    isAdmin ? 'bg-purple-600' : isPrincipal ? 'bg-orange-600' : 'bg-brand-600'
                   }`}>
                     {isAdmin ? <ShieldCheck className="w-5 h-5"/> : isPrincipal ? <Crown className="w-5 h-5"/> : member.first_name?.[0]}
                   </div>
                   
                   {isMe ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border bg-blue-100 text-blue-700 border-blue-200 shadow-sm">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide border bg-brand-100 text-brand-700 border-brand-200 shadow-sm">
                       You
                     </span>
                   ) : (
@@ -101,7 +101,7 @@ export default function StaffListClient({
                   {member.email}
                 </p>
                 {member.role === 'teacher' && member.specialization && (
-                  <span className="inline-block px-2 py-0.5 rounded bg-blue-50 text-blue-600 text-[10px] font-bold border border-blue-100 mb-3">
+                  <span className="inline-block px-2 py-0.5 rounded bg-brand-50 text-brand-600 text-[10px] font-bold border border-brand-100 mb-3">
                     {member.specialization} Teacher
                   </span>
                 )}
@@ -118,7 +118,7 @@ export default function StaffListClient({
               <div className={`mt-6 pt-4 border-t border-slate-100 flex gap-3 transition-opacity ${isMe ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                  <button 
                    onClick={() => setEditingStaff(member)}
-                   className="flex-1 py-2 text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors flex items-center justify-center gap-2 text-xs font-bold bg-white border border-slate-200 cursor-pointer"
+                   className="flex-1 py-2 text-slate-600 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors flex items-center justify-center gap-2 text-xs font-bold bg-white border border-slate-200 cursor-pointer"
                  >
                    <Pencil className="w-3 h-3" /> Edit
                  </button>

@@ -57,7 +57,7 @@ export default function EditFeeModal({ fee, classes, onClose }: { fee: any, clas
             <form action={handleUpdate} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Target Class</label>
-                <select name="classId" defaultValue={fee.class_id} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-blue-500">
+                <select name="classId" defaultValue={fee.class_id} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-brand-500">
                   {classes?.map((c: any) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
@@ -66,7 +66,7 @@ export default function EditFeeModal({ fee, classes, onClose }: { fee: any, clas
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Term</label>
-                <select name="term" defaultValue={fee.term} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-blue-500">
+                <select name="term" defaultValue={fee.term} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-brand-500">
                   <option value="1st Term">1st Term</option>
                   <option value="2nd Term">2nd Term</option>
                   <option value="3rd Term">3rd Term</option>
@@ -75,18 +75,18 @@ export default function EditFeeModal({ fee, classes, onClose }: { fee: any, clas
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Amount (₦)</label>
-                <input name="amount" type="number" defaultValue={fee.amount} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-mono" />
+                <input name="amount" type="number" defaultValue={fee.amount} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 font-mono" />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Description</label>
-                <input name="description" type="text" defaultValue={fee.description} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="description" type="text" defaultValue={fee.description} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
 
               <button 
                 type="submit"
                 disabled={isSaving} 
-                className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors shadow-sm mt-2"
+                className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors shadow-sm mt-2"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <><CheckCircle className="w-4 h-4"/> Update Fee</>}
               </button>

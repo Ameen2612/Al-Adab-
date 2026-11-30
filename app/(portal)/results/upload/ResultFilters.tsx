@@ -33,7 +33,7 @@ export default function ResultFilters({ classes, subjects }: { classes: any[], s
           <label className="text-xs font-bold text-slate-500 uppercase">Class</label>
           <select 
             value={currentClassId}
-            className="w-full mt-1 p-2 border rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full mt-1 p-2 border rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-brand-500"
             onChange={(e) => handleFilterChange('classId', e.target.value)}
           >
             <option value="">Select Class...</option>
@@ -47,7 +47,7 @@ export default function ResultFilters({ classes, subjects }: { classes: any[], s
           <label className="text-xs font-bold text-slate-500 uppercase">Subject</label>
           <select 
             value={currentSubjectId}
-            className="w-full mt-1 p-2 border rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full mt-1 p-2 border rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-brand-500"
             onChange={(e) => handleFilterChange('subjectId', e.target.value)}
           >
             <option value="">Select Subject...</option>

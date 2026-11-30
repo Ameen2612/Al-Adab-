@@ -28,17 +28,17 @@ export default function AddSubjectForm({ teachers }: { teachers: any[] }) {
     <form ref={formRef} action={handleSubmit} className="space-y-4">
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-1">Subject Name</label>
-        <input name="name" type="text" required placeholder="e.g. Physics" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+        <input name="name" type="text" required placeholder="e.g. Physics" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
       </div>
 
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-1">Subject Code</label>
-        <input name="code" type="text" required placeholder="e.g. PHY" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 uppercase font-mono" />
+        <input name="code" type="text" required placeholder="e.g. PHY" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 uppercase font-mono" />
       </div>
 
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-1">Subject Teacher</label>
-        <select name="teacherId" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-blue-500">
+        <select name="teacherId" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-brand-500">
           <option value="">No Teacher Assigned</option>
           {teachers.map((t) => (
             <option key={t.id} value={t.id}>{t.first_name} {t.last_name}</option>
@@ -77,11 +77,11 @@ export default function AddSubjectForm({ teachers }: { teachers: any[] }) {
 
       <div className="flex items-center gap-3 py-2">
         {/* 👇 Default Checked = True */}
-        <input type="checkbox" name="isCompulsory" defaultChecked={true} id="compulsory" className="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300" />
+        <input type="checkbox" name="isCompulsory" defaultChecked={true} id="compulsory" className="w-5 h-5 text-brand-600 rounded focus:ring-brand-500 border-gray-300" />
         <label htmlFor="compulsory" className="text-sm text-slate-700 select-none">Mark as Compulsory (Core)</label>
       </div>
 
-      <button disabled={isPending} type="submit" className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 mt-2 disabled:opacity-70">
+      <button disabled={isPending} type="submit" className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 mt-2 disabled:opacity-70">
         {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
         Save Subject
       </button>

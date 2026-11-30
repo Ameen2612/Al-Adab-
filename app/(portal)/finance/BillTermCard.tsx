@@ -22,11 +22,11 @@ export default function BillTermCard({ term }: { term: string }) {
       <div>
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-semibold text-slate-700">Bill {term}</h3>
-          <div className="p-2 bg-green-100 text-green-700 rounded-lg"><Receipt className="w-5 h-5" /></div>
+          <div className="p-2 bg-green-100 text-brand-600 rounded-lg"><Receipt className="w-5 h-5" /></div>
         </div>
         <p className="text-sm text-slate-500">Adds this term&apos;s fees to every student&apos;s account, using the fee structure. Safe to press again.</p>
       </div>
-      <button onClick={run} disabled={busy} className="mt-4 w-full py-2.5 bg-green-700 text-white rounded-lg font-bold hover:bg-green-800 disabled:opacity-50 flex items-center justify-center gap-2">
+      <button onClick={run} disabled={busy} className="mt-4 w-full py-2.5 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2">
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Charge fees now'}
       </button>
     </div>

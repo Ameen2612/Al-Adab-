@@ -46,12 +46,12 @@ export default async function OwingPage({ searchParams }: { searchParams: Promis
       <h1 className="hidden print:block text-xl font-bold mb-4">Al-Adab School: outstanding fees ({new Date().toLocaleDateString()})</h1>
 
       <form className="flex flex-col sm:flex-row gap-3 mb-6 print:hidden">
-        <input name="q" defaultValue={q} placeholder="Search name or admission number" className="flex-1 p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-green-600" />
+        <input name="q" defaultValue={q} placeholder="Search name or admission number" className="flex-1 p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
         <select name="classId" defaultValue={classId || ''} className="p-2.5 border border-slate-200 rounded-lg bg-white">
           <option value="">All classes</option>
           {classesRes.data?.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
-        <button className="px-5 py-2.5 bg-green-700 text-white rounded-lg font-bold hover:bg-green-800">Filter</button>
+        <button className="px-5 py-2.5 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700">Filter</button>
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
@@ -70,14 +70,14 @@ export default async function OwingPage({ searchParams }: { searchParams: Promis
             {rows.map(r => (
               <tr key={r.student_id} className="hover:bg-slate-50">
                 <td className="p-3">
-                  <Link href={`/finance/student/${r.student_id}`} className="font-medium text-slate-900 hover:text-green-700">{fullName(r.s.profiles)}</Link>
+                  <Link href={`/finance/student/${r.student_id}`} className="font-medium text-slate-900 hover:text-brand-600">{fullName(r.s.profiles)}</Link>
                   <p className="text-xs text-slate-400">{r.s.admission_number}{r.s.profiles?.phone_number ? ` · ${r.s.profiles.phone_number}` : ''}</p>
                 </td>
                 <td className="p-3 text-slate-600">{r.s.classes?.name}</td>
                 <td className="p-3 text-right text-slate-600">{naira(r.total_charged)}</td>
                 <td className="p-3 text-right text-slate-600">{naira(r.total_paid)}</td>
                 <td className="p-3 text-right font-bold text-red-600">{naira(r.balance)}</td>
-                <td className="p-3 text-right print:hidden"><Link href={`/finance/record?student=${r.student_id}`} className="text-green-700 font-medium hover:underline">Record payment</Link></td>
+                <td className="p-3 text-right print:hidden"><Link href={`/finance/record?student=${r.student_id}`} className="text-brand-600 font-medium hover:underline">Record payment</Link></td>
               </tr>
             ))}
             {rows.length === 0 && <tr><td colSpan={6} className="p-8 text-center text-slate-500">Nobody owes anything for this filter.</td></tr>}

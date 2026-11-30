@@ -31,8 +31,8 @@ export default function Header({ onMenuClick, userProfile }: { onMenuClick: () =
         {/* LEFT SIDE: Branding */}
         <div className="flex items-center gap-3">
           
-          <div className="md:hidden font-bold text-lg text-slate-800 flex items-center gap-0">
-            <div className="relative w-20 h-20 shrink-0 rounded-lg flex items-center justify-center overflow-hidden border-slate-100">
+          <div className="md:hidden font-bold text-lg text-brand-900 flex items-center gap-2">
+            <div className="relative w-10 h-10 shrink-0 flex items-center justify-center">
                <Image 
                  src="/logo.png" 
                  alt="Logo" 
@@ -61,13 +61,13 @@ export default function Header({ onMenuClick, userProfile }: { onMenuClick: () =
           {/* User Profile */}
           <div className="flex items-center gap-3 pl-1 cursor-pointer group">
             <div className={`w-9 h-9 rounded-full border flex items-center justify-center font-bold text-white shadow-sm ${
-               (userProfile?.role === 'admin' || userProfile?.role === 'proprietor') ? 'bg-purple-600 border-purple-200' : 'bg-blue-600 border-blue-200'
+               (userProfile?.role === 'admin' || userProfile?.role === 'proprietor') ? 'bg-brand-900 border-brand-200' : 'bg-brand-600 border-brand-200'
             }`}>
               {userProfile?.first_name?.[0] || 'U'}
             </div>
             
             <div className="hidden sm:block text-left">
-              <p className="text-sm font-bold text-slate-700 group-hover:text-blue-600 transition-colors">
+              <p className="text-sm font-bold text-slate-700 group-hover:text-brand-600 transition-colors">
                 {displayName}
               </p>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">

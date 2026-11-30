@@ -23,7 +23,7 @@ export default function StudentTimetableWidget({ timetable }: { timetable: any[]
   return (
     <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm h-full flex flex-col">
       <div className="flex items-center gap-2 mb-4">
-        <Calendar className="w-5 h-5 text-blue-600" />
+        <Calendar className="w-5 h-5 text-brand-600" />
         <h3 className="font-bold text-slate-900">Class Schedule</h3>
       </div>
 
@@ -35,7 +35,7 @@ export default function StudentTimetableWidget({ timetable }: { timetable: any[]
             onClick={() => setActiveDay(day)}
             className={`px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap transition-colors ${
               activeDay === day
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-brand-600 text-white shadow-md'
                 : 'bg-slate-50 text-slate-500 hover:bg-slate-100'
             }`}
           >
@@ -48,14 +48,14 @@ export default function StudentTimetableWidget({ timetable }: { timetable: any[]
       <div className="space-y-3 flex-1 overflow-y-auto max-h-[300px] pr-2 custom-scrollbar">
         {dailySchedule.length > 0 ? (
           dailySchedule.map((period) => (
-            <div key={period.id} className="flex gap-3 p-3 rounded-lg border border-slate-100 bg-slate-50/50 hover:border-blue-200 transition-colors">
+            <div key={period.id} className="flex gap-3 p-3 rounded-lg border border-slate-100 bg-slate-50/50 hover:border-brand-200 transition-colors">
               <div className="flex flex-col items-center justify-center min-w-[60px] border-r border-slate-200 pr-3">
                 <span className="text-xs font-bold text-slate-900">{period.start_time.slice(0, 5)}</span>
                 <span className="text-[10px] text-slate-400 my-0.5">to</span>
                 <span className="text-xs font-bold text-slate-500">{period.end_time.slice(0, 5)}</span>
               </div>
               <div>
-                <h4 className="font-bold text-blue-900 text-sm">{period.subjects?.name}</h4>
+                <h4 className="font-bold text-brand-900 text-sm">{period.subjects?.name}</h4>
                 <div className="flex items-center gap-2 mt-1">
                   <span className="text-[10px] bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-500 flex items-center gap-1">
                     <Clock className="w-3 h-3" /> {parseInt(period.end_time) - parseInt(period.start_time)}h

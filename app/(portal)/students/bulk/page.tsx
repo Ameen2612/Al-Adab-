@@ -81,7 +81,7 @@ export default function BulkUploadPage() {
                 value={classId} 
                 onChange={handleClassChange} 
                 required 
-                className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 bg-white"
               >
                 <option value="">Select Class...</option>
                 {classes.map((c) => (

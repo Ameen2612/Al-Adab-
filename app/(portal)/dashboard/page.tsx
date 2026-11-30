@@ -51,7 +51,7 @@ async function AdminDashboard({ profile, supabase }: { profile: any, supabase: a
           <h1 className="text-2xl font-bold text-gray-900">
             {(roleLabels as Record<string, string>)[profile.role] ?? 'Dashboard'}
           </h1>
-          <p className="text-gray-500">Overview for <span className="font-semibold text-blue-600 capitalize">{profile?.first_name}</span></p>
+          <p className="text-gray-500">Overview for <span className="font-semibold text-brand-600 capitalize">{profile?.first_name}</span></p>
         </div>
         <div className="flex gap-3">
           <button className="p-2 bg-white border border-gray-200 rounded-lg text-gray-600 relative"><Bell className="w-5 h-5" /></button>
@@ -64,7 +64,7 @@ async function AdminDashboard({ profile, supabase }: { profile: any, supabase: a
       <div className={`grid grid-cols-1 gap-6 ${isSuperAdmin ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-           <div className="flex justify-between items-center mb-4"><h3 className="text-sm font-medium text-gray-500">Total Students</h3><Users className="w-5 h-5 text-blue-600" /></div>
+           <div className="flex justify-between items-center mb-4"><h3 className="text-sm font-medium text-gray-500">Total Students</h3><Users className="w-5 h-5 text-brand-600" /></div>
            <div className="text-3xl font-bold text-gray-900">{studentCount}</div>
         </div>
 
@@ -100,7 +100,7 @@ async function AdminDashboard({ profile, supabase }: { profile: any, supabase: a
           <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
              <h3 className="font-bold text-gray-900 mb-4">Quick Actions</h3>
              <div className={`grid gap-4 ${isSuperAdmin ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                <Link href="/students/new" className="p-4 bg-slate-50 hover:bg-blue-50 rounded-lg text-center transition-colors"><p className="font-bold text-slate-700 text-sm">Add Student</p></Link>
+                <Link href="/students/new" className="p-4 bg-slate-50 hover:bg-brand-50 rounded-lg text-center transition-colors"><p className="font-bold text-slate-700 text-sm">Add Student</p></Link>
                 
                 {/* 👇 Only Admin sees Record Payment */}
                 {isSuperAdmin && (

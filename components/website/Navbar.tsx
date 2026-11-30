@@ -51,7 +51,7 @@ export default function Navbar() {
           
           {/* BRANDING */}
           <Link href="/" className="flex items-center gap-1.5 group z-50 relative">
-            <div className="w-20 h-20 flex items-center justify-center group-hover:scale-105 transition-all duration-300 relative">
+            <div className="w-11 h-11 flex items-center justify-center group-hover:scale-105 transition-all duration-300 relative">
               <Image 
                 src="/logo.png" 
                 alt="Logo" 
@@ -63,7 +63,7 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col -space-y-0.5">
-              <span className="font-extrabold text-xl text-slate-900 tracking-tight group-hover:text-blue-700 transition-colors duration-300">
+              <span className="font-extrabold text-xl text-slate-900 tracking-tight group-hover:text-brand-700 transition-colors duration-300">
                 Al-Adab
               </span>
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] group-hover:text-slate-700 pl-0.5">
@@ -80,8 +80,8 @@ export default function Navbar() {
                 href={link.href} 
                 className={`transition-colors duration-200 ${
                   isActive(link.href) 
-                    ? 'text-blue-600' 
-                    : 'text-slate-600 hover:text-blue-600'
+                    ? 'text-brand-600' 
+                    : 'text-slate-600 hover:text-brand-600'
                 }`}
               >
                 {link.label}
@@ -93,7 +93,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4">
             <Link 
               href="/login" 
-              className="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors px-3 py-2 rounded-lg hover:bg-slate-50"
+              className="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors px-3 py-2 rounded-lg hover:bg-slate-50"
             >
               <LogIn className="w-4 h-4" />
               Portal
@@ -101,7 +101,7 @@ export default function Navbar() {
             
             <Link 
               href="/admissions/apply" 
-              className="flex items-center gap-2 bg-slate-900 text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 transition-all active:scale-95"
+              className="flex items-center gap-2 bg-brand-600 text-white text-sm font-bold px-5 py-2.5 rounded-full hover:bg-brand-700 hover:shadow-lg hover:-translate-y-0.5 transition-all active:scale-95"
             >
               <GraduationCap className="w-4 h-4" />
               Apply Now
@@ -133,11 +133,11 @@ export default function Navbar() {
               href={link.href} 
               onClick={() => setIsOpen(false)}
               className={`block w-full py-4 text-lg font-medium border-b border-slate-50 flex justify-between items-center ${
-                isActive(link.href) ? 'text-blue-600' : 'text-slate-900'
+                isActive(link.href) ? 'text-brand-600' : 'text-slate-900'
               }`}
             >
               {link.label}
-              {isActive(link.href) && <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>}
+              {isActive(link.href) && <div className="w-1.5 h-1.5 rounded-full bg-brand-600"></div>}
             </Link>
           ))}
           
@@ -145,7 +145,7 @@ export default function Navbar() {
             <Link 
               href="/admissions/apply" 
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center gap-2 w-full bg-blue-600 text-white py-4 rounded-xl font-bold shadow-lg shadow-blue-600/20 active:scale-95 transition-transform"
+              className="flex items-center justify-center gap-2 w-full bg-brand-600 text-white py-4 rounded-xl font-bold shadow-lg shadow-brand-600/20 active:scale-95 transition-transform"
             >
               <GraduationCap className="w-5 h-5" />
               Apply Now

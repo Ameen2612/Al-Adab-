@@ -16,8 +16,8 @@ export default function AboutPage() {
       {/* Vision & Mission */}
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-2 gap-12">
-          <div className="bg-blue-50 p-10 rounded-3xl">
-            <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white mb-6">
+          <div className="bg-brand-50 p-10 rounded-3xl">
+            <div className="w-12 h-12 bg-brand-600 rounded-xl flex items-center justify-center text-white mb-6">
               <Target className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 mb-4">Our Mission</h3>
@@ -64,7 +64,7 @@ export default function AboutPage() {
               </div>
               <div className="relative h-48 rounded-xl overflow-hidden">
                 <Image src="/NewSchool.jpg" alt="New building" fill className="object-cover" />
-                <div className="absolute bottom-0 left-0 bg-blue-600 text-white text-xs px-3 py-1">Present Day</div>
+                <div className="absolute bottom-0 left-0 bg-brand-600 text-white text-xs px-3 py-1">Present Day</div>
               </div>
             </div>
           </div>

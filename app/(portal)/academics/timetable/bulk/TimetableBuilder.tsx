@@ -123,13 +123,13 @@ export default function TimetableBuilder({ classId, subjects }: { classId: strin
                       type="time" 
                       value={row.startTime} 
                       onChange={e => updateRow(i, 'startTime', e.target.value)} 
-                      className="w-full text-xs bg-transparent text-center font-mono outline-none focus:text-blue-600"
+                      className="w-full text-xs bg-transparent text-center font-mono outline-none focus:text-brand-600"
                     />
                     <input 
                       type="time" 
                       value={row.endTime} 
                       onChange={e => updateRow(i, 'endTime', e.target.value)} 
-                      className="w-full text-xs bg-transparent text-center font-mono text-slate-400 outline-none focus:text-blue-600"
+                      className="w-full text-xs bg-transparent text-center font-mono text-slate-400 outline-none focus:text-brand-600"
                     />
                   </div>
                 </td>
@@ -140,7 +140,7 @@ export default function TimetableBuilder({ classId, subjects }: { classId: strin
                      <select 
                        value={row[day]} 
                        onChange={e => updateRow(i, day, e.target.value)}
-                       className="w-full h-full p-2 bg-transparent outline-none text-xs focus:bg-blue-50/50 absolute inset-0 cursor-pointer appearance-none text-center font-medium text-slate-700"
+                       className="w-full h-full p-2 bg-transparent outline-none text-xs focus:bg-brand-50/50 absolute inset-0 cursor-pointer appearance-none text-center font-medium text-slate-700"
                      >
                        <option value="">- Free -</option>
                        {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}

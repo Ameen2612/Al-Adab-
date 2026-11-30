@@ -63,7 +63,7 @@ export default async function SubjectsPage({ searchParams }: { searchParams: Pro
           <div className="lg:col-span-1">
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-24">
               <h2 className="font-bold text-slate-900 mb-6 flex items-center gap-2">
-                <Plus className="w-5 h-5 text-blue-600" />
+                <Plus className="w-5 h-5 text-brand-600" />
                 Add New Subject
               </h2>
               <AddSubjectForm teachers={teachers || []} />

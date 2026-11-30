@@ -94,7 +94,7 @@ export default async function AdmissionsPortal() {
                   <h3 className="font-bold text-slate-900 text-lg leading-tight">
                     {app.first_name} {app.last_name}
                   </h3>
-                  <span className="inline-block mt-1 px-2 py-0.5 rounded text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
+                  <span className="inline-block mt-1 px-2 py-0.5 rounded text-xs font-bold bg-brand-50 text-brand-700 border border-brand-100">
                     {/* Handle case where classes join failed */}
                     {app.classes?.name || 'Class ID: ' + app.class_id?.slice(0,4)}
                   </span>

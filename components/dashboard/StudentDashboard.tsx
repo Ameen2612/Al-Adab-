@@ -37,9 +37,9 @@ export default async function StudentDashboard({ studentId }: { studentId: strin
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-white shadow-lg">
+      <div className="bg-gradient-to-r from-brand-600 to-indigo-600 rounded-2xl p-8 text-white shadow-lg">
         <h1 className="text-3xl font-bold mb-2">Welcome back, {student?.profiles?.first_name}! 👋</h1>
-        <p className="text-blue-100 opacity-90">{student?.classes?.name} • {student?.admission_number}</p>
+        <p className="text-brand-100 opacity-90">{student?.classes?.name} • {student?.admission_number}</p>
       </div>
 
       {/* Stats Grid */}
@@ -73,13 +73,13 @@ export default async function StudentDashboard({ studentId }: { studentId: strin
            </div>
 
            {/* Quick Actions */}
-           <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:border-blue-500 transition-colors group cursor-pointer">
+           <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:border-brand-500 transition-colors group cursor-pointer">
               <Link href={`/results/student/${studentId}`} className="flex items-center justify-between">
                 <div>
-                   <h3 className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">Check Results</h3>
+                   <h3 className="font-bold text-slate-900 text-lg group-hover:text-brand-600 transition-colors">Check Results</h3>
                    <p className="text-slate-500 text-sm">View and print your report cards.</p>
                 </div>
-                <div className="p-3 bg-blue-50 rounded-full text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                <div className="p-3 bg-brand-50 rounded-full text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-all">
                    <TrendingUp className="w-5 h-5" />
                 </div>
               </Link>

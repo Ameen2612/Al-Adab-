@@ -30,7 +30,7 @@ export default function GalleryGrid({ images }: { images: any[] }) {
             <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
               <div className="flex justify-between items-start translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                 <div>
-                   <span className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-1 block">
+                   <span className="text-xs font-bold uppercase tracking-widest text-brand-300 mb-1 block">
                      {img.category || 'General'}
                    </span>
                    <p className="font-medium text-lg leading-tight mb-2">
@@ -88,7 +88,7 @@ export default function GalleryGrid({ images }: { images: any[] }) {
             
             <div className="mt-4 text-center">
               <div className="flex items-center justify-center gap-3 mb-2">
-                 <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-blue-300 text-xs font-bold uppercase tracking-wider border border-white/20">
+                 <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-bold uppercase tracking-wider border border-white/20">
                     {selectedImage.category || 'Gallery'}
                  </span>
                  <span className="text-slate-400 text-xs flex items-center gap-1">

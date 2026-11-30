@@ -36,13 +36,13 @@ export default function EditSubjectModal({ subject, teachers, onClose }: { subje
         <form action={handleSubmit} className="p-6 space-y-4">
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Subject Name</label>
-            <input name="name" defaultValue={subject.name} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+            <input name="name" defaultValue={subject.name} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">Code</label>
-              <input name="code" defaultValue={subject.code} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 uppercase font-mono" />
+              <input name="code" defaultValue={subject.code} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 uppercase font-mono" />
             </div>
             
             {/* Teacher Select */}
@@ -87,11 +87,11 @@ export default function EditSubjectModal({ subject, teachers, onClose }: { subje
           </div>
 
           <div className="flex items-center gap-3 py-2">
-            <input type="checkbox" name="isCompulsory" defaultChecked={subject.is_compulsory} id="edit-compulsory" className="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300" />
+            <input type="checkbox" name="isCompulsory" defaultChecked={subject.is_compulsory} id="edit-compulsory" className="w-5 h-5 text-brand-600 rounded focus:ring-brand-500 border-gray-300" />
             <label htmlFor="edit-compulsory" className="text-sm text-slate-700 select-none">Mark as Compulsory</label>
           </div>
 
-          <button disabled={isPending} type="submit" className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 mt-2 disabled:opacity-70">
+          <button disabled={isPending} type="submit" className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition-colors flex items-center justify-center gap-2 mt-2 disabled:opacity-70">
             {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Update Changes
           </button>

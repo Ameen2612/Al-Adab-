@@ -55,12 +55,12 @@ export default function Sidebar({ role, onClose }: { role: Role; onClose?: () =>
   const visibleItems = allMenuItems.filter(item => item.roles.includes(role))
 
   return (
-    <aside className="w-64 bg-slate-900 text-white flex flex-col h-full border-r border-slate-800 overflow-hidden">
+    <aside className="w-64 bg-brand-900 text-white flex flex-col h-full border-r border-brand-800 overflow-hidden">
 
       {/* Brand */}
-      <div className="h-16 flex items-center px-6 border-b border-slate-800 shrink-0">
-        <div className="flex items-center gap-0 font-bold text-xl">
-          <div className="relative w-20 h-20 shrink-0">
+      <div className="h-16 flex items-center px-6 border-b border-brand-800 shrink-0">
+        <div className="flex items-center font-bold text-xl">
+          <div className="relative w-10 h-10 shrink-0 mr-2">
              <Image
                src="/logo.png"
                alt="Logo"
@@ -88,8 +88,8 @@ export default function Sidebar({ role, onClose }: { role: Role; onClose?: () =>
               onClick={onClose}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-brand-600 text-white'
+                  : 'text-brand-200 hover:bg-brand-800 hover:text-white'
               }`}
             >
               <item.icon className="w-5 h-5 flex-shrink-0" />
@@ -100,7 +100,7 @@ export default function Sidebar({ role, onClose }: { role: Role; onClose?: () =>
       </nav>
 
       {/* Footer / Logout */}
-      <div className="p-4 border-t border-slate-800 shrink-0">
+      <div className="p-4 border-t border-brand-800 shrink-0">
         <button
           onClick={handleLogout}
           className="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-red-400 hover:bg-red-900/20 hover:text-red-300 transition-colors"

@@ -134,7 +134,7 @@ export default function ResultSheet({
              disabled={isSaving}
              className={`px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all shadow-sm ${
                hasChanges 
-               ? 'bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md hover:-translate-y-0.5' 
+               ? 'bg-brand-600 text-white hover:bg-brand-700 hover:shadow-md hover:-translate-y-0.5' 
                : 'bg-slate-100 text-slate-400 cursor-not-allowed'
              }`}
            >
@@ -151,7 +151,7 @@ export default function ResultSheet({
             <tr className="bg-slate-50 text-xs uppercase text-slate-500 font-bold border-b border-slate-200">
               <th className="p-4 w-12 sticky left-0 bg-slate-50 border-r border-slate-200">#</th>
               <th className="p-4 min-w-[250px] sticky left-12 bg-slate-50 border-r border-slate-200 z-20">Student Name</th>
-              <th className="p-2 w-32 text-center bg-blue-50/50 border-r border-slate-200">CA (40)</th>
+              <th className="p-2 w-32 text-center bg-brand-50/50 border-r border-slate-200">CA (40)</th>
               <th className="p-2 w-32 text-center bg-purple-50/50 border-r border-slate-200">Exam (60)</th>
               <th className="p-2 w-24 text-center border-r border-slate-200">Total</th>
               <th className="p-2 w-24 text-center border-r border-slate-200">Grade</th>
@@ -169,7 +169,7 @@ export default function ResultSheet({
               let color = 'text-red-600'
               
               if (total >= 70) { grade = 'A'; remark = 'Excellent'; color = 'text-green-600'; }
-              else if (total >= 60) { grade = 'B'; remark = 'V. Good'; color = 'text-blue-600'; }
+              else if (total >= 60) { grade = 'B'; remark = 'V. Good'; color = 'text-brand-600'; }
               else if (total >= 50) { grade = 'C'; remark = 'Credit'; color = 'text-slate-700'; }
               else if (total >= 45) { grade = 'D'; remark = 'Pass'; color = 'text-slate-500'; }
               else if (total >= 40) { grade = 'E'; remark = 'Fair'; color = 'text-orange-600'; }
@@ -189,7 +189,7 @@ export default function ResultSheet({
                   </td>
                   
                   {/* CA Input */}
-                  <td className="p-0 border-r border-slate-100 bg-blue-50/10">
+                  <td className="p-0 border-r border-slate-100 bg-brand-50/10">
                     <input 
                       id={`ca-${idx}`}
                       type="number" 
@@ -197,7 +197,7 @@ export default function ResultSheet({
                       value={sScore.ca}
                       onChange={(e) => handleScoreChange(student.id, 'ca', e.target.value)}
                       onKeyDown={(e) => handleKeyDown(e, idx, 'ca')}
-                      className="w-full h-full p-4 text-center bg-transparent outline-none focus:bg-blue-50 focus:ring-2 focus:ring-inset focus:ring-blue-500 transition-all font-mono text-slate-700 placeholder:text-slate-200 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      className="w-full h-full p-4 text-center bg-transparent outline-none focus:bg-brand-50 focus:ring-2 focus:ring-inset focus:ring-brand-500 transition-all font-mono text-slate-700 placeholder:text-slate-200 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       placeholder="-"
                       autoComplete="off"
                     />

@@ -92,7 +92,7 @@ export default function SubjectList({ subjects, teachers, isAdmin }: { subjects:
               
               <div className="flex flex-col sm:flex-row sm:items-start gap-4 flex-1">
                 {/* Subject Icon */}
-                <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+                <div className="w-12 h-12 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
                   {group.code}
                 </div>
 
@@ -145,7 +145,7 @@ export default function SubjectList({ subjects, teachers, isAdmin }: { subjects:
                 <div className="flex items-center gap-1 opacity-0 group-hover/row:opacity-100 transition-opacity self-center">
                   <button 
                     onClick={() => setEditingSubject(group.variants[0])}
-                    className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                    className="p-2 text-slate-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
                     title="Edit Subject Details"
                   >
                     <Pencil className="w-5 h-5" />

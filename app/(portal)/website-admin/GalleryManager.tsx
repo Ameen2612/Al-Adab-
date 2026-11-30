@@ -28,7 +28,7 @@ export default function GalleryManager({ images }: { images: any[] }) {
       {/* Upload Form */}
       <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <Upload className="w-5 h-5 text-blue-600" /> Upload New Photo
+          <Upload className="w-5 h-5 text-brand-600" /> Upload New Photo
         </h3>
         <form action={handleUpload} className="flex flex-col md:flex-row gap-4 items-end">
           <div className="w-full md:flex-1">
@@ -48,7 +48,7 @@ export default function GalleryManager({ images }: { images: any[] }) {
             <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">Caption</label>
             <input type="text" name="caption" placeholder="e.g. Sports Day 2024" className="w-full p-2.5 border rounded-lg" />
           </div>
-          <button disabled={isUploading} className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50">
+          <button disabled={isUploading} className="px-6 py-2.5 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 disabled:opacity-50">
             {isUploading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Upload'}
           </button>
         </form>

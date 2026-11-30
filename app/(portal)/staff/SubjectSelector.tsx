@@ -41,12 +41,12 @@ export default function SubjectSelector({
               onClick={() => toggleSubject(subject.name)}
               className={`flex items-center gap-2 p-2 rounded cursor-pointer border transition-all text-xs font-medium select-none ${
                 isSelected 
-                  ? 'bg-blue-100 border-blue-200 text-blue-800' 
-                  : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300'
+                  ? 'bg-brand-100 border-brand-200 text-brand-800' 
+                  : 'bg-white border-slate-200 text-slate-600 hover:border-brand-300'
               }`}
             >
               <div className={`w-4 h-4 rounded border flex items-center justify-center ${
-                isSelected ? 'bg-blue-600 border-blue-600' : 'border-slate-300 bg-white'
+                isSelected ? 'bg-brand-600 border-brand-600' : 'border-slate-300 bg-white'
               }`}>
                 {isSelected && <Check className="w-3 h-3 text-white" />}
               </div>

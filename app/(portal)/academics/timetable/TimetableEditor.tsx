@@ -48,7 +48,7 @@ export default function TimetableEditor({
   const [gridData, setGridData] = useState<Record<string, string>>({})
 
   // CSS for cleaner time inputs
-  const timeInputClass = "bg-transparent font-mono text-slate-800 text-[10px] w-10 text-right outline-none focus:text-blue-600 font-bold appearance-none [&::-webkit-calendar-picker-indicator]:hidden"
+  const timeInputClass = "bg-transparent font-mono text-slate-800 text-[10px] w-10 text-right outline-none focus:text-brand-600 font-bold appearance-none [&::-webkit-calendar-picker-indicator]:hidden"
 
   // Initialize Data
   useEffect(() => {
@@ -256,7 +256,7 @@ export default function TimetableEditor({
                  
                  {/* Column Controls */}
                  <div className="flex justify-center gap-1 mb-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => toggleColumnType(isFriday, i, 'lesson')} title="Lesson" className={`p-1 rounded ${time.type === 'lesson' ? 'bg-blue-100 text-blue-600' : 'hover:bg-slate-200 text-slate-400'}`}><BookOpen className="w-3 h-3"/></button>
+                    <button onClick={() => toggleColumnType(isFriday, i, 'lesson')} title="Lesson" className={`p-1 rounded ${time.type === 'lesson' ? 'bg-brand-100 text-brand-600' : 'hover:bg-slate-200 text-slate-400'}`}><BookOpen className="w-3 h-3"/></button>
                     <button onClick={() => toggleColumnType(isFriday, i, 'break')} title="Break" className={`p-1 rounded ${time.type === 'break' ? 'bg-orange-100 text-orange-600' : 'hover:bg-slate-200 text-slate-400'}`}><Coffee className="w-3 h-3"/></button>
                     <button onClick={() => toggleColumnType(isFriday, i, 'assembly')} title="Assembly" className={`p-1 rounded ${time.type === 'assembly' ? 'bg-purple-100 text-purple-600' : 'hover:bg-slate-200 text-slate-400'}`}><Mic2 className="w-3 h-3"/></button>
                     <div className="w-px h-3 bg-slate-300 mx-1"></div>
@@ -303,7 +303,7 @@ export default function TimetableEditor({
              <th className="p-2 w-12 border-l border-slate-200 bg-slate-50 align-middle text-center">
                 <button 
                   onClick={() => addColumn(isFriday)} 
-                  className="w-8 h-8 flex items-center justify-center bg-white border border-slate-300 text-slate-500 rounded-full hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-colors shadow-sm"
+                  className="w-8 h-8 flex items-center justify-center bg-white border border-slate-300 text-slate-500 rounded-full hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition-colors shadow-sm"
                   title="Add Period"
                 >
                   <Plus className="w-4 h-4" />
@@ -316,7 +316,7 @@ export default function TimetableEditor({
              <tr key={day} className="hover:bg-slate-50 transition-colors">
                <td className="p-4 font-bold text-slate-700 text-sm border-r border-slate-200 sticky left-0 bg-white z-10 shadow-sm">
                  <div className="flex items-center gap-2">
-                    <div className={`w-1 h-6 rounded-full ${isFriday ? 'bg-purple-500' : 'bg-blue-500'}`}></div>
+                    <div className={`w-1 h-6 rounded-full ${isFriday ? 'bg-purple-500' : 'bg-brand-500'}`}></div>
                     {day}
                  </div>
                </td>
@@ -327,7 +327,7 @@ export default function TimetableEditor({
                        <select 
                          value={gridData[`${day}-${i}`] || ''}
                          onChange={(e) => updateSubject(day, i, e.target.value)}
-                         className={`w-full h-full p-2 bg-transparent outline-none text-xs text-center font-bold appearance-none cursor-pointer focus:bg-blue-50/50 ${
+                         className={`w-full h-full p-2 bg-transparent outline-none text-xs text-center font-bold appearance-none cursor-pointer focus:bg-brand-50/50 ${
                            gridData[`${day}-${i}`] ? 'text-slate-800' : 'text-slate-300'
                          }`}
                        >
@@ -361,7 +361,7 @@ export default function TimetableEditor({
            <select 
              value={classId} 
              onChange={(e) => handleClassChange(e.target.value)}
-             className="w-full p-3 border border-slate-200 rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-700"
+             className="w-full p-3 border border-slate-200 rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-brand-500 font-bold text-slate-700"
            >
              <option value="">-- Choose Class --</option>
              {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -383,7 +383,7 @@ export default function TimetableEditor({
            <button 
              onClick={handleSave} 
              disabled={isSaving || !classId} 
-             className="px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-blue-600/20 active:scale-95 transition-transform"
+             className="px-6 py-3 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-brand-600/20 active:scale-95 transition-transform"
            >
               {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Save className="w-5 h-5" /> Save Timetable</>}
            </button>
@@ -394,7 +394,7 @@ export default function TimetableEditor({
       {showConfig && classId && (
         <div className="bg-slate-900 text-white p-6 rounded-xl shadow-lg border border-slate-800 animate-in fade-in slide-in-from-top-4">
            {/* ... Config inputs same as before ... */}
-           <button onClick={handleRegenerate} className="w-full py-3 bg-white text-slate-900 font-bold rounded-lg hover:bg-blue-50 transition-colors flex items-center justify-center gap-2">
+           <button onClick={handleRegenerate} className="w-full py-3 bg-white text-slate-900 font-bold rounded-lg hover:bg-brand-50 transition-colors flex items-center justify-center gap-2">
              <RefreshCw className="w-4 h-4" /> Reset Grid Structure
            </button>
         </div>
@@ -404,7 +404,7 @@ export default function TimetableEditor({
         <>
           <div className="space-y-4">
             <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-              <div className="w-2 h-6 bg-blue-600 rounded-full"></div> Standard Week (Mon - Thu)
+              <div className="w-2 h-6 bg-brand-600 rounded-full"></div> Standard Week (Mon - Thu)
             </h3>
             {renderTable(STD_DAYS, stdTimes, false)}
           </div>

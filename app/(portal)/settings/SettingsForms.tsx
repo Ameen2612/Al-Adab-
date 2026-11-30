@@ -29,10 +29,10 @@ export default function SettingsForms({ profile, sessions, isAdmin }: { profile:
       
       {/* Sidebar Navigation */}
       <div className="md:col-span-1 space-y-2">
-        <button onClick={() => setActiveTab('profile')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${activeTab === 'profile' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+        <button onClick={() => setActiveTab('profile')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${activeTab === 'profile' ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-50'}`}>
           <User className="w-4 h-4" /> Profile
         </button>
-        <button onClick={() => setActiveTab('security')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${activeTab === 'security' ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50'}`}>
+        <button onClick={() => setActiveTab('security')} className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${activeTab === 'security' ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-50'}`}>
           <Lock className="w-4 h-4" /> Security
         </button>
         {isAdmin && (
@@ -81,7 +81,7 @@ export default function SettingsForms({ profile, sessions, isAdmin }: { profile:
 
               {!isProfileLocked && (
                 <div className="pt-4">
-                  <button disabled={isSaving} className="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2">
+                  <button disabled={isSaving} className="bg-brand-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-brand-700 disabled:opacity-50 flex items-center gap-2">
                     {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save Changes'}
                   </button>
                 </div>
@@ -153,7 +153,7 @@ export default function SettingsForms({ profile, sessions, isAdmin }: { profile:
             {/* Create Session Card */}
             <div className="bg-white p-8 rounded-xl border border-slate-200 shadow-sm">
               <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-                <Plus className="w-5 h-5 text-blue-600" /> Create New Session
+                <Plus className="w-5 h-5 text-brand-600" /> Create New Session
               </h2>
               <form action={(fd) => handleAction(fd, createSession)} className="space-y-4">
                 <div>

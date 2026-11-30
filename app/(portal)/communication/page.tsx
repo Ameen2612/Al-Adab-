@@ -54,7 +54,7 @@ export default async function CommunicationPage() {
         ) : (
           // Optional: Show a "Read Only" info box for students
           <div className="lg:col-span-1">
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 text-blue-800 text-sm">
+            <div className="bg-brand-50 border border-brand-200 rounded-xl p-6 text-brand-800 text-sm">
               <p className="font-bold mb-1">Notice Board</p>
               <p>Check here regularly for important updates from the school administration.</p>
             </div>
@@ -70,7 +70,7 @@ export default async function CommunicationPage() {
               <div className="flex justify-between items-start mb-2">
                 <div className="flex items-center gap-2">
                   <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide border ${
-                    notice.audience === 'all' ? 'bg-blue-50 text-blue-600 border-blue-100' :
+                    notice.audience === 'all' ? 'bg-brand-50 text-brand-600 border-brand-100' :
                     notice.audience === 'staff' ? 'bg-purple-50 text-purple-600 border-purple-100' :
                     'bg-green-50 text-green-600 border-green-100'
                   }`}>

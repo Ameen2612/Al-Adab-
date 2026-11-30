@@ -45,7 +45,7 @@ export default function ChangePasswordPage() {
                 required
                 minLength={8}
                 autoComplete="new-password"
-                className="w-full pl-10 p-2.5 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-10 p-2.5 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <p className="text-xs text-gray-400 mt-1">At least 8 characters.</p>
@@ -62,7 +62,7 @@ export default function ChangePasswordPage() {
                 required
                 minLength={8}
                 autoComplete="new-password"
-                className="w-full pl-10 p-2.5 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-10 p-2.5 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function ChangePasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-60 flex items-center justify-center gap-2"
+            className="w-full py-3 bg-brand-600 text-white rounded-lg font-semibold hover:bg-brand-700 disabled:opacity-60 flex items-center justify-center gap-2"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Save and continue'}
           </button>

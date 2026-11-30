@@ -68,7 +68,7 @@ export default function AddStudentPage() {
         {/* 👇 NEW: Link to Bulk Upload */}
         <Link 
           href="/students/bulk" 
-          className="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg font-bold text-sm border border-blue-100 hover:bg-blue-100 transition-colors flex items-center gap-2"
+          className="px-4 py-2 bg-brand-50 text-brand-700 rounded-lg font-bold text-sm border border-brand-100 hover:bg-brand-100 transition-colors flex items-center gap-2"
         >
           <Users className="w-4 h-4" />
           Bulk Upload Mode
@@ -84,24 +84,24 @@ export default function AddStudentPage() {
               
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">First Name</label>
-                <input name="firstName" required type="text" placeholder="e.g. Ibrahim" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="firstName" required type="text" placeholder="e.g. Ibrahim" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">Other Names</label>
-                <input name="lastName" required type="text" placeholder="Surname First (e.g. Musa Adebayo)" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="lastName" required type="text" placeholder="Surname First (e.g. Musa Adebayo)" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">Gender</label>
-                <select name="gender" className="w-full p-3 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-blue-500">
+                <select name="gender" className="w-full p-3 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-brand-500">
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                 </select>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">Date of Birth</label>
-                <input name="dob" type="date" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="dob" type="date" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
             </div>
           </div>
@@ -111,12 +111,12 @@ export default function AddStudentPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">Admission Number</label>
-                <input name="admissionNumber" required type="text" defaultValue="ALCCO/" placeholder="ALCCO/2026/..." className="w-full p-3 border border-slate-200 rounded-lg outline-none font-mono focus:ring-2 focus:ring-blue-500" />
+                <input name="admissionNumber" required type="text" defaultValue="ALCCO/" placeholder="ALCCO/2026/..." className="w-full p-3 border border-slate-200 rounded-lg outline-none font-mono focus:ring-2 focus:ring-brand-500" />
               </div>
               
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">Assign Class</label>
-                <select name="classId" required onChange={handleClassChange} className="w-full p-3 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-blue-500">
+                <select name="classId" required onChange={handleClassChange} className="w-full p-3 border border-slate-200 rounded-lg outline-none bg-white focus:ring-2 focus:ring-brand-500">
                   <option value="">Select a Class...</option>
                   {classes.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
@@ -143,11 +143,11 @@ export default function AddStudentPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">Parent Email</label>
-                <input name="email" type="email" placeholder="parent@example.com" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="email" type="email" placeholder="parent@example.com" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">Phone Number</label>
-                <input name="phone" type="tel" placeholder="080..." className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="phone" type="tel" placeholder="080..." className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
             </div>
           </div>

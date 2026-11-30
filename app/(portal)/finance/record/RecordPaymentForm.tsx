@@ -52,11 +52,11 @@ export default function RecordPaymentForm({
   if (done) {
     return (
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 text-center">
-        <div className="w-16 h-16 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto mb-4"><CheckCircle className="w-8 h-8" /></div>
+        <div className="w-16 h-16 bg-green-100 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4"><CheckCircle className="w-8 h-8" /></div>
         <h2 className="text-xl font-bold text-slate-900">Payment recorded</h2>
         <p className="text-slate-500 mt-1">Receipt {done.receiptNo}</p>
         <div className="flex flex-col sm:flex-row gap-3 mt-6">
-          <Link href={`/finance/receipt/${done.id}`} className="flex-1 py-3 bg-green-700 text-white rounded-lg font-bold hover:bg-green-800">View / print receipt</Link>
+          <Link href={`/finance/receipt/${done.id}`} className="flex-1 py-3 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700">View / print receipt</Link>
           <button onClick={() => { setDone(null); setStudentId(''); setQuery('') }} className="flex-1 py-3 border border-slate-300 rounded-lg font-bold text-slate-700 hover:bg-slate-50">Record another</button>
         </div>
       </div>
@@ -70,10 +70,10 @@ export default function RecordPaymentForm({
         <div className="relative mb-2">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
           <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Type a name or admission number"
-            className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-green-600" />
+            className="w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         <select name="studentId" required value={studentId} onChange={e => setStudentId(e.target.value)} size={5}
-          className="w-full border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-green-600 bg-white">
+          className="w-full border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 bg-white">
           {matches.map(s => (
             <option key={s.id} value={s.id}>{s.name} · {s.admission}{s.className ? ` · ${s.className}` : ''}</option>
           ))}
@@ -81,8 +81,8 @@ export default function RecordPaymentForm({
         {selected && (
           <p className="mt-2 text-sm">
             <span className="text-slate-500">Owes now: </span>
-            <span className={`font-bold ${selected.balance > 0 ? 'text-red-600' : 'text-green-700'}`}>{naira(selected.balance)}</span>
-            <Link href={`/finance/student/${selected.id}`} className="ml-3 text-green-700 font-medium hover:underline">View statement</Link>
+            <span className={`font-bold ${selected.balance > 0 ? 'text-red-600' : 'text-brand-600'}`}>{naira(selected.balance)}</span>
+            <Link href={`/finance/student/${selected.id}`} className="ml-3 text-brand-600 font-medium hover:underline">View statement</Link>
           </p>
         )}
       </div>
@@ -90,13 +90,13 @@ export default function RecordPaymentForm({
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-2">Amount (₦)</label>
         <input name="amount" type="number" step="0.01" min="0.01" required inputMode="decimal" placeholder="0.00"
-          className="w-full p-4 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-green-600 font-mono text-xl" />
+          className="w-full p-4 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500 font-mono text-xl" />
       </div>
 
       <div className="grid sm:grid-cols-2 gap-6">
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">How was it paid?</label>
-          <select name="method" value={method} onChange={e => changeMethod(e.target.value)} className="w-full p-3 border border-slate-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-green-600">
+          <select name="method" value={method} onChange={e => changeMethod(e.target.value)} className="w-full p-3 border border-slate-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-brand-500">
             <option value="cash">Cash</option>
             <option value="transfer">Bank transfer</option>
             <option value="pos">POS</option>
@@ -104,7 +104,7 @@ export default function RecordPaymentForm({
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Money went into</label>
-          <select name="accountId" value={accountId} onChange={e => setAccountId(e.target.value)} required className="w-full p-3 border border-slate-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-green-600">
+          <select name="accountId" value={accountId} onChange={e => setAccountId(e.target.value)} required className="w-full p-3 border border-slate-200 rounded-lg bg-white outline-none focus:ring-2 focus:ring-brand-500">
             {accounts.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
           </select>
         </div>
@@ -114,20 +114,20 @@ export default function RecordPaymentForm({
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Date paid</label>
           <input name="paidOn" type="date" defaultValue={new Date().toISOString().slice(0, 10)} max={new Date().toISOString().slice(0, 10)} required
-            className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-green-600" />
+            className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-2">Paid by (optional)</label>
-          <input name="payerName" placeholder="e.g. Mrs. Adeyemi" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-green-600" />
+          <input name="payerName" placeholder="e.g. Mrs. Adeyemi" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
         </div>
       </div>
 
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-2">Note (optional)</label>
-        <input name="note" placeholder="e.g. Part payment, Zenith transfer" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-green-600" />
+        <input name="note" placeholder="e.g. Part payment, Zenith transfer" className="w-full p-3 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
       </div>
 
-      <button disabled={saving || !studentId} className="w-full py-4 bg-green-700 text-white rounded-xl font-bold text-lg hover:bg-green-800 disabled:opacity-50 flex items-center justify-center gap-2">
+      <button disabled={saving || !studentId} className="w-full py-4 bg-brand-600 text-white rounded-xl font-bold text-lg hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2">
         {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <><CheckCircle className="w-6 h-6" /> Confirm payment</>}
       </button>
     </form>

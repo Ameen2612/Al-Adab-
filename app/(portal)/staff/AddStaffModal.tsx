@@ -36,7 +36,7 @@ export default function AddStaffModal({ onClose, subjects, currentUserRole }: { 
         
         <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-             <UserPlus className="w-5 h-5 text-blue-600" /> New Staff Member
+             <UserPlus className="w-5 h-5 text-brand-600" /> New Staff Member
            </h3>
            <button onClick={onClose} className="p-1 hover:bg-slate-200 rounded-full text-slate-500">
              <X className="w-5 h-5" />
@@ -48,22 +48,22 @@ export default function AddStaffModal({ onClose, subjects, currentUserRole }: { 
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">First Name</label>
-                <input name="firstName" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Sodiq" />
+                <input name="firstName" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. Sodiq" />
               </div>
               <div>
                 <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">Last Name</label>
-                <input name="lastName" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Waliu" />
+                <input name="lastName" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" placeholder="e.g. Waliu" />
               </div>
             </div>
 
             <div>
               <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">Email (Login ID)</label>
-              <input name="email" type="email" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" placeholder="teacher@aladab.com" />
+              <input name="email" type="email" required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" placeholder="teacher@aladab.com" />
             </div>
 
             <div>
               <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">Phone Number</label>
-              <input name="phone" type="tel" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" placeholder="080..." />
+              <input name="phone" type="tel" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" placeholder="080..." />
             </div>
             
             <div>
@@ -73,9 +73,9 @@ export default function AddStaffModal({ onClose, subjects, currentUserRole }: { 
                 {/* Teacher Option (Always Visible) */}
                 <label className="cursor-pointer">
                   <input type="radio" name="role" value="teacher" checked={role === 'teacher'} onChange={() => setRole('teacher')} className="peer sr-only" />
-                  <div className="p-2 border rounded-lg text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-slate-50 transition-all flex flex-col items-center h-full justify-center">
-                    <GraduationCap className="w-5 h-5 mb-1 text-slate-400 peer-checked:text-blue-600" />
-                    <span className="text-xs font-medium text-slate-600 peer-checked:text-blue-700">Teacher</span>
+                  <div className="p-2 border rounded-lg text-center peer-checked:border-brand-500 peer-checked:bg-brand-50 hover:bg-slate-50 transition-all flex flex-col items-center h-full justify-center">
+                    <GraduationCap className="w-5 h-5 mb-1 text-slate-400 peer-checked:text-brand-600" />
+                    <span className="text-xs font-medium text-slate-600 peer-checked:text-brand-700">Teacher</span>
                   </div>
                 </label>
                 

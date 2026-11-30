@@ -31,7 +31,7 @@ export default async function BlogPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500" 
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-blue-50 flex items-center justify-center text-blue-200 font-bold text-4xl">Aa</div>
+                  <div className="absolute inset-0 bg-brand-50 flex items-center justify-center text-brand-200 font-bold text-4xl">Aa</div>
                 )}
               </div>
 
@@ -41,13 +41,13 @@ export default async function BlogPage() {
                   <Calendar className="w-3 h-3" />
                   {new Date(post.created_at).toLocaleDateString()}
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors line-clamp-2">
+                <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-600 transition-colors line-clamp-2">
                   {post.title}
                 </h3>
                 <p className="text-slate-500 text-sm line-clamp-3 mb-4 flex-1">
                   {post.excerpt}
                 </p>
-                <span className="text-blue-600 text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
+                <span className="text-brand-600 text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
                   Read Article <ArrowRight className="w-4 h-4" />
                 </span>
               </div>

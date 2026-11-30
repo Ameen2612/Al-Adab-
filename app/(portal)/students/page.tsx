@@ -130,7 +130,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
               {/* Class Header */}
               <div className="flex items-center justify-between bg-slate-100 p-4 rounded-xl border border-slate-200 sticky top-0 z-10 shadow-sm backdrop-blur-md bg-opacity-90">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-white text-blue-700 rounded-lg shadow-sm border border-slate-200">
+                  <div className="p-2 bg-white text-brand-700 rounded-lg shadow-sm border border-slate-200">
                     <Users className="w-5 h-5" />
                   </div>
                   <h2 className="text-xl font-black text-slate-800 tracking-tight uppercase">{cls.name}</h2>
@@ -147,13 +147,13 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                   return (
                     <div key={student.id} className="bg-white rounded-xl p-3 shadow-sm border border-slate-100 flex items-center justify-between group active:scale-[0.99] transition-transform">
                       <Link href={`/students/${student.id}`} className="flex items-center gap-3 overflow-hidden flex-1">
-                        <div className="w-10 h-10 min-w-[2.5rem] rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm uppercase">
+                        <div className="w-10 h-10 min-w-[2.5rem] rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 font-bold text-sm uppercase">
                            {student.profiles?.last_name?.[0]}{student.profiles?.first_name?.[0]}
                         </div>
                         <div className="flex flex-col min-w-0">
                           <div className="flex items-center gap-2">
                             {/* 👇 UPDATED: Dark Slate Default -> Blue on Hover */}
-                            <h3 className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors text-sm truncate">
+                            <h3 className="font-bold text-slate-900 group-hover:text-brand-600 transition-colors text-sm truncate">
                               {displayName}
                             </h3>
                           </div>
@@ -196,16 +196,16 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                     {classStudents.map((student: any, index: number) => {
                       const displayName = getFormattedName(student)
                       return (
-                        <tr key={student.id} className="hover:bg-blue-50/30 transition-colors group">
+                        <tr key={student.id} className="hover:bg-brand-50/30 transition-colors group">
                           <td className="py-4 px-6 text-sm font-bold text-slate-700 font-mono">{index + 1}</td>
                           <td className="py-4 px-6">
                             <Link href={`/students/${student.id}`} className="flex items-center gap-4 transition-opacity">
-                              <div className="w-10 h-10 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 font-bold uppercase group-hover:bg-blue-100 transition-colors">
+                              <div className="w-10 h-10 rounded-full bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 font-bold uppercase group-hover:bg-brand-100 transition-colors">
                                  {student.profiles?.last_name?.[0]}{student.profiles?.first_name?.[0]}
                               </div>
                               <div>
                                 {/* 👇 UPDATED: Dark Slate Default -> Blue on Hover */}
-                                <p className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors text-base">
+                                <p className="font-bold text-slate-900 group-hover:text-brand-600 transition-colors text-base">
                                   {displayName}
                                 </p>
                                 <p className="text-xs text-slate-500">{student.profiles?.email}</p>
@@ -218,7 +218,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
                           {isSenior && (
                             <td className="py-4 px-6">
                               <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${
-                                student.department === 'Science' ? 'bg-blue-50 text-blue-700 border-blue-100' :
+                                student.department === 'Science' ? 'bg-brand-50 text-brand-700 border-brand-100' :
                                 student.department === 'Arts' ? 'bg-orange-50 text-orange-700 border-orange-100' :
                                 student.department === 'Commercial' ? 'bg-purple-50 text-purple-700 border-purple-100' :
                                 'bg-slate-50 text-slate-600 border-slate-100'

@@ -42,7 +42,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="bg-white border border-slate-200 shadow-sm overflow-hidden print:border-none print:shadow-none">
-        <div className="bg-green-800 text-white p-8 text-center print:bg-white print:text-black print:border-b print:border-black">
+        <div className="bg-brand-700 text-white p-8 text-center print:bg-white print:text-black print:border-b print:border-black">
           <h1 className="text-2xl font-bold uppercase tracking-widest">Al-Adab School</h1>
           <p className="text-green-200 text-sm mt-1 print:text-slate-600">Official payment receipt</p>
         </div>
@@ -56,7 +56,7 @@ export default async function ReceiptPage({ params }: { params: Promise<{ id: st
             {reversed ? (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold uppercase"><XCircle className="w-3 h-3" /> Cancelled</span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> Paid</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 text-brand-600 text-xs font-bold uppercase"><CheckCircle2 className="w-3 h-3" /> Paid</span>
             )}
           </div>
 

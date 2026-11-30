@@ -34,7 +34,7 @@ export default function EditStaffModal({ staff, onClose, subjects, currentUserRo
         
         <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
            <h3 className="font-bold text-slate-800 flex items-center gap-2">
-             <UserCog className="w-5 h-5 text-blue-600" /> Edit Staff
+             <UserCog className="w-5 h-5 text-brand-600" /> Edit Staff
            </h3>
            <button onClick={onClose} className="p-1 hover:bg-slate-200 rounded-full text-slate-500">
              <X className="w-5 h-5" />
@@ -46,11 +46,11 @@ export default function EditStaffModal({ staff, onClose, subjects, currentUserRo
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">First Name</label>
-                <input name="firstName" defaultValue={staff.first_name} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="firstName" defaultValue={staff.first_name} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
               <div>
                 <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">Last Name</label>
-                <input name="lastName" defaultValue={staff.last_name} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+                <input name="lastName" defaultValue={staff.last_name} required className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
               </div>
             </div>
 
@@ -61,7 +61,7 @@ export default function EditStaffModal({ staff, onClose, subjects, currentUserRo
 
             <div>
               <label className="text-xs font-bold text-slate-500 uppercase mb-1 block">Phone Number</label>
-              <input name="phone" defaultValue={staff.phone_number} type="tel" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" />
+              <input name="phone" defaultValue={staff.phone_number} type="tel" className="w-full p-2.5 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-brand-500" />
             </div>
 
             <div>
@@ -70,9 +70,9 @@ export default function EditStaffModal({ staff, onClose, subjects, currentUserRo
                 
                 <label className="cursor-pointer">
                   <input type="radio" name="role" value="teacher" checked={role === 'teacher'} onChange={() => setRole('teacher')} className="peer sr-only" />
-                  <div className="p-2 border rounded-lg text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-slate-50 transition-all flex flex-col items-center h-full justify-center">
-                    <GraduationCap className="w-5 h-5 mb-1 text-slate-400 peer-checked:text-blue-600" />
-                    <span className="text-xs font-medium text-slate-600 peer-checked:text-blue-700">Teacher</span>
+                  <div className="p-2 border rounded-lg text-center peer-checked:border-brand-500 peer-checked:bg-brand-50 hover:bg-slate-50 transition-all flex flex-col items-center h-full justify-center">
+                    <GraduationCap className="w-5 h-5 mb-1 text-slate-400 peer-checked:text-brand-600" />
+                    <span className="text-xs font-medium text-slate-600 peer-checked:text-brand-700">Teacher</span>
                   </div>
                 </label>
                 
@@ -106,7 +106,7 @@ export default function EditStaffModal({ staff, onClose, subjects, currentUserRo
             )}
 
             <div className="pt-4 border-t border-slate-100 mt-4">
-              <button disabled={isSaving} className="w-full py-2.5 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors shadow-lg">
+              <button disabled={isSaving} className="w-full py-2.5 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors shadow-lg">
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save Changes'}
               </button>
             </div>

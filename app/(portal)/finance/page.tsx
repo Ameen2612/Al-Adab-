@@ -58,12 +58,15 @@ export default async function FinancePage() {
             <ClipboardList className="w-5 h-5" /> Expenses
             {pendingExpenses > 0 && <span className="bg-orange-500 text-white text-xs rounded-full px-2 py-0.5">{pendingExpenses}</span>}
           </Link>
+          <Link href="/finance/reports" className="inline-flex items-center gap-2 bg-white text-slate-700 border border-slate-300 px-4 py-2.5 rounded-lg hover:bg-slate-50 font-medium">
+            <FileText className="w-5 h-5" /> Reports
+          </Link>
           {canSeeAll && (
             <Link href="/finance/fees" className="inline-flex items-center gap-2 bg-white text-slate-700 border border-slate-300 px-4 py-2.5 rounded-lg hover:bg-slate-50 font-medium">
               <FileText className="w-5 h-5" /> Fee structure
             </Link>
           )}
-          <Link href="/finance/record" className="inline-flex items-center gap-2 bg-green-700 text-white px-5 py-2.5 rounded-lg hover:bg-green-800 font-bold shadow-lg shadow-green-900/20">
+          <Link href="/finance/record" className="inline-flex items-center gap-2 bg-brand-600 text-white px-5 py-2.5 rounded-lg hover:bg-brand-700 font-bold shadow-lg shadow-green-900/20">
             <Plus className="w-5 h-5" /> Record payment
           </Link>
         </div>
@@ -71,7 +74,7 @@ export default async function FinancePage() {
 
       {/* Headline numbers */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-green-700 text-white p-6 rounded-2xl shadow-lg shadow-green-900/20">
+        <div className="bg-brand-600 text-white p-6 rounded-2xl shadow-lg shadow-green-900/20">
           <p className="text-green-100 text-sm font-medium">Money on hand</p>
           <h2 className="text-3xl font-bold mt-1">{naira(totalMoney)}</h2>
           <p className="text-xs text-green-200 mt-2">Cash, bank and POS together</p>
@@ -83,7 +86,7 @@ export default async function FinancePage() {
         </div>
         <Link href="/finance/owing" className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-red-200 transition-colors">
           <p className="text-slate-500 text-sm font-medium">Still owed to the school</p>
-          <h2 className={`text-2xl font-bold mt-1 ${totalOwed > 0 ? 'text-red-600' : 'text-green-700'}`}>{naira(totalOwed)}</h2>
+          <h2 className={`text-2xl font-bold mt-1 ${totalOwed > 0 ? 'text-red-600' : 'text-brand-600'}`}>{naira(totalOwed)}</h2>
           <p className="text-xs text-slate-400 mt-2">{owing.length} student{owing.length === 1 ? '' : 's'} owing</p>
         </Link>
         <Link href="/finance/expenses" className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-slate-300 transition-colors">
@@ -100,7 +103,7 @@ export default async function FinancePage() {
           return (
             <div key={a.account_id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
               <div className="flex items-center gap-3 mb-3">
-                <div className="p-2 bg-green-100 text-green-700 rounded-lg"><Icon className="w-5 h-5" /></div>
+                <div className="p-2 bg-green-100 text-brand-600 rounded-lg"><Icon className="w-5 h-5" /></div>
                 <h3 className="font-semibold text-slate-800">{a.name}</h3>
               </div>
               <p className="text-2xl font-bold text-slate-900">{naira(a.balance)}</p>
@@ -120,9 +123,9 @@ export default async function FinancePage() {
             {recent.map(p => (
               <Link key={p.id} href={`/finance/receipt/${p.id}`} className="flex items-center justify-between p-4 hover:bg-slate-50 group">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center shrink-0"><Banknote className="w-5 h-5" /></div>
+                  <div className="w-10 h-10 rounded-full bg-green-100 text-brand-600 flex items-center justify-center shrink-0"><Banknote className="w-5 h-5" /></div>
                   <div className="min-w-0">
-                    <p className="font-medium text-slate-900 text-sm truncate group-hover:text-green-700">{fullName(p.students?.profiles)}</p>
+                    <p className="font-medium text-slate-900 text-sm truncate group-hover:text-brand-600">{fullName(p.students?.profiles)}</p>
                     <p className="text-xs text-slate-500">{p.paid_on} · {methodLabel[p.method] || p.method} · {p.receipt_no}</p>
                   </div>
                 </div>
@@ -136,7 +139,7 @@ export default async function FinancePage() {
         <div className="space-y-6">
           <BillTermCard term={term} />
           {balances.length > 0 && owing.length === 0 && (
-            <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-green-800 text-sm flex gap-2">
+            <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-brand-700 text-sm flex gap-2">
               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
               <p>Nobody owes anything right now. If you haven&apos;t charged fees yet, use the button above, and add old balances from each student&apos;s statement.</p>
             </div>

@@ -76,15 +76,15 @@ export default function SpreadsheetInput({ isSenior, onDataChange }: { isSenior:
     <div className="space-y-4">
       
       {/* TOOLBAR */}
-      <div className="flex justify-between items-center bg-blue-50 p-3 rounded-lg border border-blue-100">
-        <p className="text-xs text-blue-700 font-bold flex items-center gap-2">
+      <div className="flex justify-between items-center bg-brand-50 p-3 rounded-lg border border-brand-100">
+        <p className="text-xs text-brand-700 font-bold flex items-center gap-2">
           <Clipboard className="w-4 h-4" />
           Tip: You can copy data from Excel and paste it anywhere below.
         </p>
         <button 
           type="button" 
           onClick={addRow}
-          className="text-xs bg-white border border-blue-200 text-blue-600 px-3 py-1.5 rounded-md hover:bg-blue-100 transition-colors font-bold"
+          className="text-xs bg-white border border-brand-200 text-brand-600 px-3 py-1.5 rounded-md hover:bg-brand-100 transition-colors font-bold"
         >
           + Add Row
         </button>
@@ -159,7 +159,7 @@ export default function SpreadsheetInput({ isSenior, onDataChange }: { isSenior:
       </div>
       
       <div className="flex justify-center pt-2">
-         <button type="button" onClick={addRow} className="text-sm font-bold text-blue-600 hover:text-blue-800 flex items-center gap-2 px-4 py-2 hover:bg-blue-50 rounded-lg transition-colors">
+         <button type="button" onClick={addRow} className="text-sm font-bold text-brand-600 hover:text-brand-800 flex items-center gap-2 px-4 py-2 hover:bg-brand-50 rounded-lg transition-colors">
             <Plus className="w-4 h-4" /> Add Another Row
          </button>
       </div>

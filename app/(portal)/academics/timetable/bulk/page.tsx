@@ -46,7 +46,7 @@ export default function BulkTimetablePage() {
            <select 
              value={classId} 
              onChange={(e) => setClassId(e.target.value)}
-             className="w-full p-2.5 border rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500"
+             className="w-full p-2.5 border rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-brand-500"
            >
              <option value="">Select Class...</option>
              {classes.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}

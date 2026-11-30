@@ -8,7 +8,7 @@ import PrintButton from './PrintButton'
 // Grading Logic
 const getGrade = (score: number) => {
   if (score >= 70) return { grade: 'A', remark: 'Excellent', color: 'text-green-700' }
-  if (score >= 60) return { grade: 'B', remark: 'Very Good', color: 'text-blue-700' }
+  if (score >= 60) return { grade: 'B', remark: 'Very Good', color: 'text-brand-700' }
   if (score >= 50) return { grade: 'C', remark: 'Credit', color: 'text-slate-700' }
   if (score >= 45) return { grade: 'D', remark: 'Pass', color: 'text-orange-700' }
   if (score >= 40) return { grade: 'E', remark: 'Fair', color: 'text-orange-600' }
@@ -193,8 +193,8 @@ export default async function ReportCardPage({ params, searchParams }: { params:
                     <td className="p-2 text-right">{subjectCount}</td>
                   </tr>
                   <tr className="border-b border-slate-300">
-                    <td className="p-2 font-bold bg-slate-50 text-blue-800">Average Score</td>
-                    <td className="p-2 text-right font-bold text-blue-800">{average}%</td>
+                    <td className="p-2 font-bold bg-slate-50 text-brand-800">Average Score</td>
+                    <td className="p-2 text-right font-bold text-brand-800">{average}%</td>
                   </tr>
                 </tbody>
               </table>

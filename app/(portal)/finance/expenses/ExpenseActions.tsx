@@ -25,7 +25,7 @@ export default function ExpenseActions({ id, status }: { id: string; status: str
   if (status === 'pending') {
     return (
       <div className="flex gap-2">
-        <button disabled={busy} onClick={() => act('approved')} className="text-xs font-bold text-green-700 hover:underline disabled:opacity-50">Approve</button>
+        <button disabled={busy} onClick={() => act('approved')} className="text-xs font-bold text-brand-600 hover:underline disabled:opacity-50">Approve</button>
         <button disabled={busy} onClick={() => act('rejected')} className="text-xs font-bold text-red-600 hover:underline disabled:opacity-50">Reject</button>
       </div>
     )

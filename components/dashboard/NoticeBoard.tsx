@@ -27,7 +27,7 @@ export default async function NoticeBoard({ role }: { role: string }) {
         {notices?.map((notice) => (
           <div key={notice.id} className="pb-4 border-b border-slate-50 last:border-0 last:pb-0">
             <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded ${
-              notice.audience === 'all' ? 'bg-blue-50 text-blue-600' : 'bg-orange-50 text-orange-600'
+              notice.audience === 'all' ? 'bg-brand-50 text-brand-600' : 'bg-orange-50 text-orange-600'
             }`}>
               {notice.audience}
             </span>

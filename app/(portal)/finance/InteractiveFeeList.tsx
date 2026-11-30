@@ -41,7 +41,7 @@ export default function InteractiveFeeList({ fees, classes }: { fees: any[], cla
             <div>
               <div className="flex items-center gap-3 mb-1">
                 <span className="font-bold text-slate-900 text-sm">{fee.classes?.name}</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 uppercase">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-100 uppercase">
                   {fee.term}
                 </span>
               </div>
@@ -55,7 +55,7 @@ export default function InteractiveFeeList({ fees, classes }: { fees: any[], cla
               <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button 
                   onClick={() => setEditingFee(fee)}
-                  className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-white rounded-md transition-all shadow-sm border border-transparent hover:border-slate-200"
+                  className="p-1.5 text-slate-400 hover:text-brand-600 hover:bg-white rounded-md transition-all shadow-sm border border-transparent hover:border-slate-200"
                   title="Edit Fee"
                 >
                   <Pencil className="w-3.5 h-3.5" />

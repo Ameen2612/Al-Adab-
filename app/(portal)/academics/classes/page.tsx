@@ -83,7 +83,7 @@ export default async function ClassesPage() {
                       {assignedTeachers.length > 0 ? (
                         <div className="flex flex-col gap-0.5">
                           {assignedTeachers.map((name: string) => (
-                            <span key={name} className="font-medium text-blue-600">{name}</span>
+                            <span key={name} className="font-medium text-brand-600">{name}</span>
                           ))}
                         </div>
                       ) : (

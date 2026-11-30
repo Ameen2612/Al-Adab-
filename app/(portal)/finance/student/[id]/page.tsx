@@ -45,7 +45,7 @@ export default async function StudentStatementPage({ params }: { params: Promise
           <h1 className="text-2xl font-bold text-slate-900">Fee statement</h1>
         </div>
         <div className="flex gap-2">
-          <Link href={`/finance/record?student=${id}`} className="px-4 py-2 bg-green-700 text-white rounded-lg font-bold hover:bg-green-800 text-sm">Record payment</Link>
+          <Link href={`/finance/record?student=${id}`} className="px-4 py-2 bg-brand-600 text-white rounded-lg font-bold hover:bg-brand-700 text-sm">Record payment</Link>
           <PrintButton />
         </div>
       </div>
@@ -59,8 +59,8 @@ export default async function StudentStatementPage({ params }: { params: Promise
           </div>
           <div className="text-right">
             <p className="text-xs text-slate-400 uppercase font-bold">{Number(bal?.balance ?? 0) > 0 ? 'Owes' : 'Balance'}</p>
-            <p className={`text-3xl font-black ${Number(bal?.balance ?? 0) > 0 ? 'text-red-600' : 'text-green-700'}`}>{naira(Math.abs(Number(bal?.balance ?? 0)))}</p>
-            {Number(bal?.balance ?? 0) < 0 && <p className="text-xs text-green-700">paid ahead</p>}
+            <p className={`text-3xl font-black ${Number(bal?.balance ?? 0) > 0 ? 'text-red-600' : 'text-brand-600'}`}>{naira(Math.abs(Number(bal?.balance ?? 0)))}</p>
+            {Number(bal?.balance ?? 0) < 0 && <p className="text-xs text-brand-600">paid ahead</p>}
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ export default async function StudentStatementPage({ params }: { params: Promise
                     </span>
                     {r.description && <p className="text-xs text-slate-400">{r.description}</p>}
                     {r.reason && <p className="text-xs text-red-500">Reason: {r.reason}</p>}
-                    {r.receipt_no && !r.reverses_id && <Link href={`/finance/receipt/${r.id}`} className="text-xs text-green-700 hover:underline print:hidden">{r.receipt_no}</Link>}
+                    {r.receipt_no && !r.reverses_id && <Link href={`/finance/receipt/${r.id}`} className="text-xs text-brand-600 hover:underline print:hidden">{r.receipt_no}</Link>}
                   </td>
                   <td className="p-3 text-right">{isDebit ? naira(r.amount) : ''}</td>
                   <td className="p-3 text-right">{!isDebit ? naira(r.amount) : ''}</td>
